@@ -8,10 +8,12 @@
 
 export type Difficulty = 'low' | 'mid' | 'high';
 
+// Light theme uses the -800 shades (>= 4.5:1 on the cream surface); the
+// bright -400 text stays for dark mode, where it is the readable one.
 export const DIFF_STYLE: Record<Difficulty, string> = {
-  low: 'bg-emerald-500/15 text-emerald-400 ring-emerald-500/30',
-  mid: 'bg-amber-500/15 text-amber-400 ring-amber-500/30',
-  high: 'bg-rose-500/15 text-rose-400 ring-rose-500/30',
+  low: 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400 ring-emerald-500/30',
+  mid: 'bg-amber-500/15 text-amber-800 dark:text-amber-400 ring-amber-500/30',
+  high: 'bg-rose-500/15 text-rose-800 dark:text-rose-400 ring-rose-500/30',
 };
 
 export const DIFF_LABEL: Record<Difficulty, 'levelLow' | 'levelMid' | 'levelHigh'> = {

@@ -42,16 +42,16 @@ export function MobileTabBar({ showFootball = false }: { showFootball?: boolean 
       aria-label={t('mainNav')}
       className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className={showFootball ? 'grid grid-cols-5' : 'grid grid-cols-4'}>
+      <ul className={`grid w-full ${showFootball ? 'grid-cols-5' : 'grid-cols-4'}`}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = pathname === tab.href;
           return (
-            <li key={tab.href}>
+            <li key={tab.href} className="min-w-0">
               <Link
                 href={tab.href}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center gap-1 py-2.5 min-h-16 text-xs font-bold tracking-tight transition-colors ${
+                className={`flex w-full flex-col items-center justify-center gap-1 px-0.5 py-2.5 min-h-16 text-xs font-bold tracking-tight transition-colors ${
                   isActive
                     ? 'text-brand-darker dark:text-brand'
                     : 'text-muted hover:text-foreground'
@@ -64,7 +64,7 @@ export function MobileTabBar({ showFootball = false }: { showFootball?: boolean 
                     {tab.emoji}
                   </span>
                 )}
-                <span>{t(tab.key)}</span>
+                <span className="max-w-full truncate text-center">{t(tab.key)}</span>
               </Link>
             </li>
           );

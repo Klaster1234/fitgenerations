@@ -1,4 +1,4 @@
-import { Settings, Users } from 'lucide-react';
+import { CloudUpload, Settings, Users } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -42,13 +42,13 @@ export async function AppHeader() {
   return (
     <>
       <header className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
           <Link
             href="/plan"
-            className="hover:opacity-80 transition-opacity shrink-0"
+            className="hover:opacity-80 transition-opacity min-w-0"
             aria-label={tc('appName')}
           >
-            <Logo size="sm" />
+            <Logo size="sm" wordmarkClassName="hidden sm:inline" />
           </Link>
 
           {/* Desktop nav - hidden on mobile, the bottom tab bar takes over there */}
@@ -110,9 +110,16 @@ export async function AppHeader() {
             {isAnonymous ? (
               <Link
                 href="/signup"
-                className="inline-flex items-center min-h-12 px-3 sm:px-4 py-2 rounded-pill bg-emerald-500 text-emerald-950 font-bold text-sm sm:text-base shadow-soft hover:bg-emerald-400 transition-all whitespace-nowrap"
+                aria-label={t('saveProgress')}
+                title={t('saveProgress')}
+                className="inline-flex items-center justify-center gap-2 min-h-12 min-w-12 px-3 sm:px-4 py-2 rounded-pill bg-emerald-500 text-emerald-950 font-bold text-sm sm:text-base shadow-soft hover:bg-emerald-400 transition-all whitespace-nowrap"
               >
-                {t('saveProgress')}
+                {/* Phones: icon + short label ("Zapisz"), logo without the
+                    wordmark, so the header fits in 360 px in every locale
+                    (UK is the longest). Full label from sm up. */}
+                <CloudUpload className="w-5 h-5 sm:hidden" strokeWidth={2.25} aria-hidden />
+                <span className="sm:hidden">{t('saveShort')}</span>
+                <span className="hidden sm:inline">{t('saveProgress')}</span>
               </Link>
             ) : (
               <LogoutButton />

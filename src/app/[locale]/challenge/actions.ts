@@ -30,7 +30,8 @@ const submitSchema = z.object({
       }
     }, 'Use a YouTube, TikTok, Instagram or Vimeo link'),
   caption: z.string().max(280).optional(),
-  isPublic: z.coerce.boolean().default(true),
+  // Opt-in only. An unticked checkbox is simply absent from FormData.
+  isPublic: z.boolean(),
   // Locale comes from a hidden input the submit form fills with the current
   // URL locale. Maps directly to a country bucket the feed can filter on.
   locale: z.enum(['en', 'pl', 'it', 'uk']).optional(),
@@ -54,7 +55,7 @@ export async function submitChallengeVideo(
   const parsed = submitSchema.safeParse({
     url: formData.get('url'),
     caption: formData.get('caption') || undefined,
-    isPublic: formData.get('isPublic') ?? true,
+    isPublic: formData.get('isPublic') === 'true',
     locale: formData.get('locale') || undefined,
   });
   if (!parsed.success) {
@@ -65,13 +66,23 @@ export async function submitChallengeVideo(
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, error: 'unauthorized' };
 
+  // Under-16s never land on the public wall, whatever the form says: the
+  // terms require a parent's consent for them and nothing here collects it.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('age')
+    .eq('id', userData.user.id)
+    .maybeSingle();
+  const isMinor = typeof profile?.age === 'number' && profile.age < 16;
+  const isPublic = parsed.data.isPublic && !isMinor;
+
   const country = parsed.data.locale ? LOCALE_TO_COUNTRY[parsed.data.locale] : null;
 
   const { error } = await supabase.from('challenge_videos').insert({
     user_id: userData.user.id,
     url: parsed.data.url,
     caption: parsed.data.caption ?? null,
-    is_public: parsed.data.isPublic,
+    is_public: isPublic,
     country,
   });
 

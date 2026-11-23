@@ -302,7 +302,7 @@ export default async function PlanPage({
                         <span className="flex items-center gap-2 shrink-0">
                           {diff && (
                             <span
-                              className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${DIFF_STYLE[diff]}`}
+                              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-bold ring-1 ${DIFF_STYLE[diff]}`}
                             >
                               {tf(DIFF_LABEL[diff])}
                             </span>

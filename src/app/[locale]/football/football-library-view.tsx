@@ -62,8 +62,8 @@ export function FootballLibraryView({ exercises }: { exercises: LibExercise[] })
         </h1>
         <p className="mt-2 text-base sm:text-lg text-muted">{t('summary', { total, tricks })}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Stat value={total} label={t('heroExercises')} />
-          <Stat value={tricks} label={t('heroTricks')} />
+          <Stat value={total} label={t('heroExercises', { count: total })} />
+          <Stat value={tricks} label={t('heroTricks', { count: tricks })} />
           {keepers > 0 && <Stat value={keepers} label={t('heroKeeper')} />}
         </div>
       </header>
@@ -99,10 +99,14 @@ export function FootballLibraryView({ exercises }: { exercises: LibExercise[] })
             <h2
               id={`section-${s.cat}`}
               className={`text-2xl font-display mb-4 flex items-center gap-2 ${
-                s.featured ? 'text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-orange-400' : ''
+                // Light theme: dark amber (#92400e, 7:1 on cream); the bright gradient
+                // stays for dark mode only, where it has the contrast.
+                s.featured
+                  ? 'text-amber-800 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-amber-300 dark:to-orange-400'
+                  : ''
               }`}
             >
-              {s.featured && <span aria-hidden="true" className="text-amber-400">★</span>}
+              {s.featured && <span aria-hidden="true" className="text-amber-600 dark:text-amber-400">★</span>}
               {t(s.titleKey)}
             </h2>
             <div className={`grid grid-cols-1 ${s.cols} gap-4`}>

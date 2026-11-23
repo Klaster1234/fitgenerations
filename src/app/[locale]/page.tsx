@@ -1,5 +1,5 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
-import { Zap, ArrowRight } from 'lucide-react';
+import { Zap, ArrowRight, LogIn } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { PlanMockup } from '@/components/plan-mockup';
@@ -17,7 +17,7 @@ export default async function LandingPage({
   return (
     <div className="relative">
       {/* Top nav - minimal, no duplicate CTA (per UX audit) */}
-      <nav className="relative z-20 max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-2">
+      <nav className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between gap-2">
         <Link
           href="/"
           className="flex items-center gap-2 font-bold text-base hover:opacity-80 transition-opacity"
@@ -25,9 +25,9 @@ export default async function LandingPage({
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand text-emerald-950 shadow-soft">
             <Zap className="w-4 h-4" strokeWidth={2.5} aria-hidden />
           </span>
-          <span className="text-brand-darker dark:text-brand whitespace-nowrap">Smart Tr<span className="text-brand dark:text-white">AI</span>ner</span>
+          <span className="text-brand-darker dark:text-brand whitespace-nowrap max-[379px]:hidden">Smart Tr<span className="text-brand dark:text-white">AI</span>ner</span>
         </Link>
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
             href="/events"
             className="hidden sm:inline-flex items-center px-4 py-2 rounded-pill text-sm font-semibold text-foreground hover:text-brand transition-colors"
@@ -37,9 +37,14 @@ export default async function LandingPage({
           <LocaleSwitcher />
           <Link
             href="/login"
-            className="inline-flex items-center px-5 py-2.5 rounded-pill border border-foreground/20 text-foreground font-semibold text-sm hover:border-brand hover:text-brand transition-colors"
+            aria-label={t('ctaSecondary')}
+            className="inline-flex items-center gap-1.5 min-h-12 px-3 sm:px-5 py-2.5 rounded-pill border border-foreground/20 text-foreground font-semibold text-sm hover:border-brand hover:text-brand transition-colors whitespace-nowrap"
           >
-            {t('ctaSecondary')}
+            {/* Phones get the short "Zaloguj" so the nav never wraps or
+                pushes the page wider than the screen (was 409 px at 375). */}
+            <LogIn className="w-4 h-4 sm:hidden" strokeWidth={2.25} aria-hidden />
+            <span className="sm:hidden">{t('loginShort')}</span>
+            <span className="hidden sm:inline">{t('ctaSecondary')}</span>
           </Link>
         </div>
       </nav>
@@ -290,7 +295,9 @@ export default async function LandingPage({
             </div>
             <div className="text-center lg:text-right">
               <span className="font-display block text-[9rem] sm:text-[12rem] lg:text-[14rem] font-medium leading-[0.85] tracking-[-0.05em] bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-500 bg-clip-text text-transparent">
-                260<span className="text-[6rem] sm:text-[8rem] lg:text-[9rem]">+</span>
+                {/* Signed attendance lists of the four 2026 events (FGST matrix):
+                    87 + 52 + 85 + 91. Keep in sync with events/page.tsx. */}
+                315
               </span>
               <p className="mt-3 text-sm font-bold tracking-wider uppercase text-foreground/80">{t('value3Caption')}</p>
             </div>

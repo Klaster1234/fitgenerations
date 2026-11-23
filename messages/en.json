@@ -34,18 +34,18 @@
     "value1Caption": "Languages, from launch",
     "value2Kicker": "Personalized",
     "value2Title": "A new plan every day. Made for you.",
-    "value2Body": "Claude AI puts together 3–5 exercises with your age, fitness, equipment and the weather outside in mind. Ten categories - including green sports and pair workouts (think grandparent + grandchild).",
+    "value2Body": "The AI puts together 3-5 exercises with your age, fitness, equipment and the weather outside in mind. Ten categories - including green sports and pair workouts (think grandparent + grandchild).",
     "value2Caption": "Exercises - and growing",
     "value3Kicker": "In person",
     "value3Title": "Off the screen, into real life.",
     "value3Body": "Move & Improve Days and the Intergenerational Sports Olympics - across Poland and Italy. The app goes with the trainers, runs group sessions and remembers every participant.",
-    "value3Caption": "Participants across two countries",
+    "value3Caption": "Event participants across two countries",
     "badge": "Co-funded by Erasmus+ Sport",
     "hero": "Sport for every generation",
     "lede": "A free AI training companion designed for everyone - kids, parents, seniors, refugees, people with disabilities. Adapts to your fitness, equipment, weather and goals.",
     "ctaPrimary": "Get started",
     "ctaSecondary": "I have an account",
-    "trustLine": "Built for 260+ participants · Move & Improve Days · Sports Olympics",
+    "trustLine": "315 event participants in 2026 · Move & Improve Days · Sports Olympics",
     "navEvents": "Events",
     "stat1Label": "Languages",
     "stat2Label": "Exercises",
@@ -75,7 +75,7 @@
     "step2Title": "Tell us about you",
     "step2Body": "Age, fitness level, equipment you have, your city for weather. Five quick questions.",
     "step3Title": "Get today's plan",
-    "step3Body": "Claude AI builds 3-5 exercises tailored to you, your weather, and your goals. Mark them done, build streaks, earn badges.",
+    "step3Body": "The AI builds 3-5 exercises tailored to you, your weather, and your goals. Mark them done, build streaks, earn badges.",
     "ctaSectionTitle": "Shall we move?",
     "ctaSectionBody": "Sign up in 30 seconds. Tell us about yourself. Get your first AI plan today.",
     "freeForever": "Free forever - no card, no hidden costs",
@@ -88,11 +88,12 @@
     "faq3Question": "Do I need any equipment?",
     "faq3Answer": "No. Many exercises are body-weight only. If you have a yoga mat, resistance bands, dumbbells, a bike, or just a park nearby, the app will use that too. You tell us in onboarding.",
     "faq4Question": "How does the AI work?",
-    "faq4Answer": "We use Claude - Anthropic's most advanced model - to generate a fresh plan every day based on your profile, the local weather, your equipment, and your goals. Plans never repeat exactly the same.",
+    "faq4Answer": "We use an AI language model to generate a fresh plan every day based on your profile, the local weather, your equipment and your goals. Plans never repeat exactly the same.",
     "faq5Question": "Is my data safe?",
     "faq5Answer": "Yes. Your data stays inside the European Union - full stop. The app runs on EU servers (Vercel + Supabase, hosted in Frankfurt and Dublin); nothing is replicated to the United States, Russia, or anywhere outside the EU. We follow GDPR, so you can export everything or delete your account at any time, and no third party receives your profile or workout history.",
     "faq6Question": "Can I use it during the Move & Improve Days events?",
-    "faq6Answer": "Absolutely - that's a core part of the project. Sign up, do the onboarding, and bring the app to the events. Trainers will use it to lead group sessions and track progress."
+    "faq6Answer": "Absolutely - that's a core part of the project. Sign up, do the onboarding, and bring the app to the events. Trainers will use it to lead group sessions and track progress.",
+    "loginShort": "Log in"
   },
   "Mockup": {
     "today": "Tuesday",
@@ -110,7 +111,9 @@
     "cofundedBody": "FitGenerations Smart TrAIner is co-funded by the Erasmus+ Programme of the European Union, under the Sport - Small-scale Cooperation Partnerships strand (project 101245857).",
     "disclaimer": "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.",
     "euEmblemAlt": "European Union emblem",
-    "cofundedAria": "Co-funded by the European Union"
+    "cofundedAria": "Co-funded by the European Union",
+    "privacyLink": "Privacy policy",
+    "termsLink": "Terms of use"
   },
   "Auth": {
     "loginTitle": "Sign in",
@@ -209,7 +212,8 @@
     "groups": "Groups",
     "football": "Football",
     "mainNav": "Main navigation",
-    "langSwitcher": "Language"
+    "langSwitcher": "Language",
+    "saveShort": "Save"
   },
   "Trainer": {
     "upgradeTitle": "Trainer dashboard",
@@ -243,7 +247,7 @@
     "formCityPlaceholder": "e.g. Gliwice, Potenza",
     "formCityHint": "Where the group meets. Helps the AI tailor outdoor exercises to local weather.",
     "formSportLabel": "Group sport",
-    "formSportHint": "Pick Football to auto-flag joining members as football-track users.",
+    "formSportHint": "Pick Football so people joining the group get Football mode switched on.",
     "formSportGeneral": "General",
     "formSportFootball": "Football",
     "formSubmit": "Create group",
@@ -272,7 +276,7 @@
     "slide2Title": "Mark, track, grow",
     "slide2Body": "Each exercise has a duration, a short tip and a YouTube demo. Mark them done as you go - the app builds your streak and unlocks badges along the way.",
     "slide3Title": "Move together",
-    "slide3Body": "Training with a grandparent or grandchild? Turn on Pair mode and get exercises designed for two. Joining a Move & Improve Day? Your trainer will give you a group code to enter. And if you play football, switch on Football mode for 40 dedicated exercises including tricks like the Cruyff turn.",
+    "slide3Body": "Training with a grandparent or grandchild? Turn on Pair mode and get exercises designed for two. Joining a Move & Improve Day? Your trainer will give you a group code to enter. And if you play football, switch on Football mode for 50+ dedicated exercises including tricks like the Cruyff turn.",
     "slide4Title": "Save your progress",
     "slide4Body": "Smart TrAIner works right away, without an account - so the barrier to entry is zero. If you want your streak, badges and workout history to sync across phone and laptop, create a free account. Are you a trainer? Tick \"I'm a trainer\" when signing up - you'll unlock a dedicated dashboard where you create the group codes for your Move & Improve Day sessions.",
     "next": "Next",
@@ -315,7 +319,8 @@
     "submitted": "Thanks for sharing! Your video will inspire others.",
     "feedTitle": "Recent videos",
     "feedEmpty": "Be the first to share. Make it count.",
-    "watchCta": "Watch"
+    "watchCta": "Watch",
+    "publicMinorNote": "You are under 16, so your video will not appear in the public feed."
   },
   "History": {
     "title": "Your activity",
@@ -338,9 +343,9 @@
     "allEarned": "All badges earned. Amazing!"
   },
   "Events": {
-    "badge": "Live events",
-    "title": "Move with us. In person.",
-    "intro": "Four events across Poland and Italy - open to every generation, every fitness level, every age. Come find us.",
+    "badge": "Project events",
+    "title": "How we moved in 2026",
+    "intro": "Four events in Poland and Italy for every generation. All of them have taken place: 315 people joined.",
     "midTitle": "Move & Improve Days",
     "midSubtitle": "Activity festival",
     "midDescription": "A full day of sport across generations: warm-ups, functional training, team games, balance stations. Plus health workshops on recovery, nutrition and injury prevention.",
@@ -349,21 +354,18 @@
     "olympicsDescription": "Ten competitions: 3x3 football, beach volleyball, one-basket basketball, pétanque, target throwing, an intergenerational obstacle course, a relay, ultimate frisbee, speedminton and giant outdoor chess. Awards ceremony to close.",
     "dateLabel": "Date",
     "locationLabel": "Location",
-    "participantsLabel": "Participants target",
-    "participants": "participants",
-    "midPeriod": "Summer 2026",
-    "midPlDate": "Sunday, 23 August 2026",
-    "olympicsPeriod": "Autumn 2026",
-    "dateTba": "Exact date to be confirmed",
-    "signUpCta": "I'll be there",
-    "joinTitle": "Join 260+ participants this year",
-    "joinBody": "Sign up in the app and hold your spot. Free, in four languages, accessible. No card.",
-    "joinCta": "Get started"
+    "participantsLabel": "Participants",
+    "joinTitle": "Keep training with the app",
+    "joinBody": "A short daily exercise plan matched to your age and fitness. Free, in four languages, no card.",
+    "joinCta": "Get started",
+    "heldBadge": "Took place",
+    "attended": "{count, plural, one {<b>#</b> participant} other {<b>#</b> participants}}"
   },
   "Errors": {
     "default": "Something went wrong. Please try again.",
     "notFound": "Page not found",
-    "notFoundBack": "Back home"
+    "notFoundBack": "Back home",
+    "notFoundBody": "This address doesn't exist or the page has moved."
   },
   "Privacy": {
     "title": "Privacy policy",
@@ -416,13 +418,13 @@
     "eyebrow": "Smart TrAIner testing",
     "indexTitle": "Testing surveys",
     "indexIntro": "Three short anonymous surveys accompany the testing phase. Pick the one your trainer or coordinator asked you to fill in.",
-    "anonymous": "This survey is anonymous - no name, e-mail or any other personal data is collected.",
+    "anonymous": "The survey is anonymous: we don't collect your name, email or any other personal data. We only ask for your age group, your role in the test and your tester number from the attendance list, so we can pair the start and final surveys.",
     "baselineTitle": "Baseline mini-survey",
     "baselineWhen": "Day 1 of the 30-day test",
     "finalTitle": "Final survey",
     "finalWhen": "Right after the 30-day test ends",
     "trainerTitle": "Trainer and animator feedback",
-    "trainerWhen": "After the alpha tests",
+    "trainerWhen": "After the first tests",
     "open": "Open the survey",
     "statsTitle": "Response counters",
     "statsIntro": "Live number of submitted responses per survey and language. The answers themselves stay private.",
@@ -438,7 +440,7 @@
     "commentLabel": "Short comment (optional)",
     "openOptional": "Optional",
     "submit": "Submit answers",
-    "errorBody": "Something is missing - please answer all closed questions and try again.",
+    "errorBody": "Something is missing: answer all closed questions and enter the tester number like T07. Please try again.",
     "doneTitle": "Thank you!",
     "doneBody": "Your answers have been saved. You can close this page.",
     "q": {
@@ -458,12 +460,27 @@
       "b1": "How useful was the app for organising and running your sessions?",
       "b2": "How well do the ready-made scenarios fit different age groups and fitness levels?",
       "b3": "Which features helped you most in your work?",
-      "b4": "What is missing or should be changed before wider use?"
+      "b4": "What is missing or should be changed before wider use?",
+      "p1": "Your age group",
+      "p2": "Who are you in this test?",
+      "p3": "Tester number from the attendance list (optional)"
+    },
+    "testerCodeHint": "E.g. T07. Enter the number only, not your name.",
+    "opt": {
+      "age_u15": "15 or under",
+      "age_16_25": "16-25",
+      "age_26_59": "26-59",
+      "age_60plus": "60 or over",
+      "role_player": "Player",
+      "role_parent": "Parent",
+      "role_trainer": "Coach",
+      "role_senior": "Senior",
+      "role_other": "Other"
     }
   },
   "Football": {
     "title": "Football Skills Library",
-    "summary": "{total} exercises · {tricks} tricks · from amateur to pro",
+    "summary": "{total, plural, one {# exercise} other {# exercises}} · {tricks, plural, one {# trick} other {# tricks}} · from amateur to pro",
     "sectionTricks": "Tricks and feints",
     "sectionDrills": "Technical drills",
     "sectionWarmups": "Warmups",
@@ -482,8 +499,8 @@
     "filterAll": "All",
     "filterAria": "Filter by level",
     "filterEmpty": "No exercises at this level yet.",
-    "heroExercises": "exercises",
-    "heroTricks": "tricks",
+    "heroExercises": "{count, plural, one {exercise} other {exercises}}",
+    "heroTricks": "{count, plural, one {trick} other {tricks}}",
     "heroKeeper": "for keepers"
   }
 }

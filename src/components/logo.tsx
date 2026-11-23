@@ -13,7 +13,16 @@ const dimensions: Record<Size, { box: string; icon: string; text: string }> = {
  * FGST logo. Inline SVG / icon only - no image asset dependency.
  * The lightning bolt visually conveys "smart" / "energy" / "movement".
  */
-export function Logo({ size = 'md', className }: { size?: Size; className?: string }) {
+export function Logo({
+  size = 'md',
+  className,
+  wordmarkClassName,
+}: {
+  size?: Size;
+  className?: string;
+  /** Extra classes for the "Smart TrAIner" text, e.g. to hide it on tiny screens. */
+  wordmarkClassName?: string;
+}) {
   const d = dimensions[size];
   return (
     <span className={cn('inline-flex items-center gap-2 font-bold', d.text, className)}>
@@ -26,7 +35,7 @@ export function Logo({ size = 'md', className }: { size?: Size; className?: stri
       >
         <Zap className={d.icon} strokeWidth={2.5} />
       </span>
-      <span className="text-brand-darker whitespace-nowrap">
+      <span className={cn('text-brand-darker whitespace-nowrap', wordmarkClassName)}>
         Smart Tr<span className="text-brand">AI</span>ner
       </span>
     </span>

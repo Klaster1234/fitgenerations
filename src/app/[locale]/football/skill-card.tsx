@@ -89,7 +89,7 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
         {!youtubeId && <h3 className="text-lg font-medium">{exercise.name}</h3>}
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${DIFF_STYLE[exercise.difficulty]}`}
+            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-bold ring-1 ${DIFF_STYLE[exercise.difficulty]}`}
           >
             {t(DIFF_LABEL[exercise.difficulty])}
           </span>

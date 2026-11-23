@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 
 /**
  * Erasmus+ co-funding acknowledgment footer.
@@ -70,12 +71,24 @@ export async function EuFooter() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-3 justify-between text-xs text-muted">
+        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row gap-3 justify-between text-sm text-muted">
           <p>
             © 2026 Spółdzielnia Socjalna Zielone Śląskie · EURO-NET ·{' '}
             <span className="text-foreground font-medium">Project ID 101245857</span>
           </p>
-          <p className="flex items-center gap-6 flex-wrap">
+          <p className="flex items-center gap-x-4 gap-y-1 flex-wrap">
+            <Link
+              href="/privacy"
+              className="hover:text-brand underline underline-offset-4 inline-flex items-center min-h-11 px-2 text-sm text-foreground"
+            >
+              {t('privacyLink')}
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-brand underline underline-offset-4 inline-flex items-center min-h-11 px-2 text-sm text-foreground"
+            >
+              {t('termsLink')}
+            </Link>
             <a
               href="https://erasmus-plus.ec.europa.eu/"
               target="_blank"

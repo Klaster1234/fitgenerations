@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { AppHeader } from '@/components/app-header';
 import { submitSurvey } from '../actions';
-import { SURVEY_TYPES, SURVEYS, type SurveyType } from '../questions';
+import { AGE_GROUPS, ROLES, SURVEY_TYPES, SURVEYS, type SurveyType } from '../questions';
 
 const SCALE = [1, 2, 3, 4, 5] as const;
 const DAYS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
@@ -55,7 +55,12 @@ export default async function SurveyFormPage({
   const survey = type as SurveyType;
 
   const t = await getTranslations('Survey');
-  const choiceLabels = { yes: t('yes'), no: t('no'), notSure: t('notSure') };
+  const choiceLabels: Record<string, string> = {
+    yes: t('yes'),
+    no: t('no'),
+    notSure: t('notSure'),
+    ...Object.fromEntries([...AGE_GROUPS, ...ROLES].map((v) => [v, t(`opt.${v}`)])),
+  };
 
   if (done === '1') {
     return (
@@ -82,7 +87,7 @@ export default async function SurveyFormPage({
   return (
     <>
       <AppHeader />
-      <main className="flex-1 px-6 py-10 max-w-3xl mx-auto w-full">
+      <main className="flex-1 px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
         <header className="mb-10">
           <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand mb-3">
             {t('eyebrow')}
@@ -148,6 +153,23 @@ export default async function SurveyFormPage({
 
                 {q.kind === 'choice' && (
                   <PillGroup name={q.id} values={q.options} labels={choiceLabels} />
+                )}
+
+                {q.kind === 'code' && (
+                  <>
+                    <p className="mt-2 pl-10 text-sm text-muted">{t('testerCodeHint')}</p>
+                    <Input
+                      name={q.id}
+                      maxLength={10}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      inputMode="text"
+                      pattern="[A-Za-z0-9\-]{1,10}"
+                      placeholder="T07"
+                      aria-label={t(`q.${q.id}`)}
+                      className="mt-3 max-w-40 uppercase"
+                    />
+                  </>
                 )}
 
                 {q.kind === 'open' &&

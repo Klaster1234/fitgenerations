@@ -3,7 +3,7 @@
 import { redirect } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { SURVEYS, type SurveyType } from './questions';
+import { SURVEYS, TESTER_CODE_PATTERN, type SurveyType } from './questions';
 
 // Open answers are capped server-side; the textareas advertise the same
 // limit via maxLength but FormData is the boundary that counts.
@@ -42,6 +42,16 @@ export async function submitSurvey(formData: FormData) {
         break;
       }
       answers[q.id] = raw;
+    } else if (q.kind === 'code') {
+      // Optional tester number; normalised to upper case so t07 == T07.
+      const code = raw.toUpperCase().replace(/\s+/g, '');
+      if (code !== '') {
+        if (!TESTER_CODE_PATTERN.test(code)) {
+          valid = false;
+          break;
+        }
+        answers[q.id] = code;
+      }
     } else {
       // Open questions are optional — store only non-empty answers.
       if (raw !== '') answers[q.id] = raw.slice(0, MAX_OPEN_LENGTH);

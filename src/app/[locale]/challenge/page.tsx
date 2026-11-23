@@ -22,6 +22,11 @@ export default async function ChallengePage({
     redirect({ href: '/', locale });
   }
 
+  const { data: profile } = userData.user
+    ? await supabase.from('profiles').select('age').eq('id', userData.user.id).maybeSingle()
+    : { data: null };
+  const isMinor = typeof profile?.age === 'number' && profile.age < 16;
+
   const { data: videos } = await supabase
     .from('challenge_videos')
     .select('id, url, caption, created_at, user_id, country')
@@ -53,7 +58,7 @@ export default async function ChallengePage({
   return (
     <>
       <AppHeader />
-      <main className="flex-1 px-6 py-10 max-w-3xl mx-auto w-full">
+      <main className="flex-1 px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
         <header>
           <h1 className="text-3xl font-bold tracking-tight">#SmartMoveChallenge</h1>
           <p className="mt-2 text-muted text-base leading-relaxed">{t('intro')}</p>
@@ -63,7 +68,7 @@ export default async function ChallengePage({
           <h2 className="text-xl font-semibold">{t('submitTitle')}</h2>
           <Card className="mt-3">
             <CardContent className="p-6">
-              <SubmitForm />
+              <SubmitForm isMinor={isMinor} />
             </CardContent>
           </Card>
         </section>
