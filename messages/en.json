@@ -502,5 +502,18 @@
     "heroExercises": "{count, plural, one {exercise} other {exercises}}",
     "heroTricks": "{count, plural, one {trick} other {tricks}}",
     "heroKeeper": "for keepers"
+  },
+  "Native": {
+    "reminderTitle": "Daily reminder",
+    "reminderHint": "Pick a time and your phone will remind you to train.",
+    "reminderActive": "Your phone reminds you every day at {time}.",
+    "reminderTime": "Reminder time",
+    "reminderSave": "Remind me daily",
+    "reminderOff": "Turn off",
+    "reminderDenied": "Notifications are blocked. Allow them in Settings > Notifications > Smart TrAIner.",
+    "notificationTitle": "Time to move",
+    "notificationBody": "Today's training plan is waiting for you.",
+    "offlineHeading": "Your plan for {date}",
+    "offlineNotice": "No internet connection. This is the last plan saved on your phone."
   }
 }

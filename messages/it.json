@@ -502,5 +502,18 @@
     "heroExercises": "{count, plural, one {esercizio} other {esercizi}}",
     "heroTricks": "trick",
     "heroKeeper": "per portieri"
+  },
+  "Native": {
+    "reminderTitle": "Promemoria quotidiano",
+    "reminderHint": "Scegli un orario e il telefono ti ricorderà di allenarti.",
+    "reminderActive": "Il telefono te lo ricorda ogni giorno alle {time}.",
+    "reminderTime": "Orario del promemoria",
+    "reminderSave": "Ricordamelo ogni giorno",
+    "reminderOff": "Disattiva",
+    "reminderDenied": "Le notifiche sono bloccate. Attivale in Impostazioni > Notifiche > Smart TrAIner.",
+    "notificationTitle": "È ora di muoversi",
+    "notificationBody": "Il piano di allenamento di oggi ti aspetta.",
+    "offlineHeading": "Il tuo piano per il {date}",
+    "offlineNotice": "Nessuna connessione a Internet. Questo è l'ultimo piano salvato sul telefono."
   }
 }

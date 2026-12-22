@@ -10,6 +10,8 @@ import { getStreak } from '@/lib/db/streak';
 import { ensureTodayPlan, type DailyPlan } from '@/lib/ai/plan-service';
 import { RegenerateButton } from './regenerate-button';
 import { DoneButton } from './done-button';
+import { NativeFeatures } from './native-features';
+import type { OfflinePlan } from '@/lib/native';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { updateGroupCode } from '../settings/actions';
@@ -120,6 +122,7 @@ export default async function PlanPage({
   const ts = await getTranslations('Settings');
   const tc = await getTranslations('Common');
   const to = await getTranslations('Onboarding');
+  const tn = await getTranslations('Native');
 
   // Build set of exercise slugs done today.
   type DoneRow = { exercises: { slug: string } | { slug: string }[] | null };
@@ -158,6 +161,32 @@ export default async function PlanPage({
 
   const byslug = new Map((exercises ?? []).map((e) => [e.slug, e]));
   const weather = plan?.weather ?? null;
+
+  // Copy of this page for the iPhone app to show when there is no connection.
+  const offlinePlan: OfflinePlan = {
+    lang: locale,
+    heading: tn('offlineHeading', { date: new Date(today).toLocaleDateString(locale) }),
+    notice: tn('offlineNotice'),
+    retry: tc('retry'),
+    sections: [
+      {
+        title: tg('sessionTitle'),
+        items: clubSession.map((item) => ({
+          title: item.name?.[locale] ?? item.name?.en ?? '',
+          detail: tg('sessionMinutes', { minutes: item.duration_minutes }),
+          note: item.note?.[locale] ?? item.note?.en ?? '',
+        })),
+      },
+      {
+        title: t('todayTitle'),
+        items: items.map((it) => ({
+          title: pickLocaleText(byslug.get(it.exercise_slug)?.name, locale) ?? it.exercise_slug,
+          detail: t('minutes', { count: it.duration_minutes }),
+          note: it.ai_note,
+        })),
+      },
+    ].filter((section) => section.items.length > 0),
+  };
 
   return (
     <>
@@ -365,6 +394,8 @@ export default async function PlanPage({
             </div>
           </div>
         )}
+
+        <NativeFeatures plan={offlinePlan.sections.length > 0 ? offlinePlan : null} />
 
         <Card className="mt-6 shadow-card border-border/60">
           <CardContent className="p-6">

@@ -502,5 +502,18 @@
     "heroExercises": "{count, plural, one {ćwiczenie} few {ćwiczenia} many {ćwiczeń} other {ćwiczenia}}",
     "heroTricks": "{count, plural, one {trik} few {triki} many {trików} other {triku}}",
     "heroKeeper": "dla bramkarzy"
+  },
+  "Native": {
+    "reminderTitle": "Codzienne przypomnienie",
+    "reminderHint": "Wybierz godzinę, a telefon przypomni Ci o treningu.",
+    "reminderActive": "Telefon przypomina codziennie o {time}.",
+    "reminderTime": "Godzina przypomnienia",
+    "reminderSave": "Przypominaj codziennie",
+    "reminderOff": "Wyłącz",
+    "reminderDenied": "Powiadomienia są zablokowane. Włącz je w Ustawienia > Powiadomienia > Smart TrAIner.",
+    "notificationTitle": "Czas na ruch",
+    "notificationBody": "Dzisiejszy plan treningu czeka na Ciebie.",
+    "offlineHeading": "Twój plan na {date}",
+    "offlineNotice": "Brak połączenia z internetem. To ostatni plan zapisany w telefonie."
   }
 }

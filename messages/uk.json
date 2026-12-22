@@ -502,5 +502,18 @@
     "heroExercises": "{count, plural, one {вправа} few {вправи} many {вправ} other {вправи}}",
     "heroTricks": "{count, plural, one {трик} few {трики} many {триків} other {трику}}",
     "heroKeeper": "для воротарів"
+  },
+  "Native": {
+    "reminderTitle": "Щоденне нагадування",
+    "reminderHint": "Виберіть час, і телефон нагадає про тренування.",
+    "reminderActive": "Телефон нагадує щодня о {time}.",
+    "reminderTime": "Час нагадування",
+    "reminderSave": "Нагадувати щодня",
+    "reminderOff": "Вимкнути",
+    "reminderDenied": "Сповіщення заблоковано. Увімкніть їх у Параметри > Сповіщення > Smart TrAIner.",
+    "notificationTitle": "Час рухатися",
+    "notificationBody": "Сьогоднішній план тренування чекає на вас.",
+    "offlineHeading": "Ваш план на {date}",
+    "offlineNotice": "Немає з’єднання з інтернетом. Це останній план, збережений у телефоні."
   }
 }
