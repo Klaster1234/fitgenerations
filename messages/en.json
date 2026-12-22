@@ -121,6 +121,7 @@
     "email": "Email",
     "password": "Password",
     "passwordHint": "At least 8 characters",
+    "parentHint": "Under 16? Ask a parent or guardian to create the account with their own e-mail address.",
     "loginCta": "Sign in",
     "signupCta": "Create account",
     "noAccount": "No account yet?",
@@ -321,7 +322,7 @@
     "feedTitle": "Recent videos",
     "feedEmpty": "Be the first to share. Make it count.",
     "watchCta": "Watch",
-    "publicMinorNote": "You are under 16, so your video will not appear in the public feed.",
+    "notForAge": "Videos are not available for your age.",
     "report": "Report",
     "termsNote": "By sending a link you accept the <terms>terms of service</terms>."
   },
@@ -384,7 +385,7 @@
     "lastUpdated": "Last updated: 2026-12-22",
     "ai": "AI service. Only if you agree, we send your age, fitness level, interests, equipment, goals, city, role, partner setting and training notes to Groq, which processes them in the USA under a data-processing agreement with standard contractual clauses. Groq does not use them to train AI models and may keep them for up to 30 days to fix faults or investigate abuse. Your e-mail address and user number are not sent. The plan is a suggestion, not medical advice, and has no legal effect on you.",
     "onPhone": "On your phone. In the iPhone app, today's plan and the time of your reminder are saved on the phone. We do not receive the reminder time. Logging out or deleting your account removes both.",
-    "children": "Children. People under 16 may use the app only with the agreement of a parent or guardian. Their videos never appear in the public feed."
+    "children": "Children. People under 16 may use the app only with the agreement of a parent or guardian. For them the AI service, training notes and videos are turned off."
   },
   "Terms": {
     "title": "Terms of service",
@@ -523,7 +524,6 @@
   "AiConsent": {
     "title": "Let AI tailor your plan?",
     "body": "To tailor your plan, the app sends your answers (age, fitness level, interests, equipment, goals, city, role, whether you train with a partner) and your training notes to Groq, an AI service in the USA. Your e-mail address is not sent. If you say no, you still get a daily plan, but without AI and without using your notes. You can change this at any time in Settings.",
-    "minor": "If you are under 16, ask a parent or guardian to decide with you.",
     "privacyLink": "Privacy policy",
     "allow": "Yes, use AI",
     "decline": "No, thank you",

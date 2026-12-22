@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const VALID_INTERESTS = ['fitness', 'football', 'green'] as const;
@@ -86,6 +87,13 @@ export async function updateTrainingPreferences(formData: FormData) {
 
   // Trim, collapse to <=500 chars (matches the DB constraint), empty clears it.
   // We store null rather than '' so the generator's "non-empty" check is simple.
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('age')
+    .eq('id', userData.user.id)
+    .maybeSingle();
+  if (!is16OrOlder(profile?.age)) return;
+
   const raw = String(formData.get('training_preferences') ?? '').trim().slice(0, 500);
 
   const { error } = await supabase

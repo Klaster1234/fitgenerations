@@ -7,6 +7,7 @@ import { buildBaselinePlan } from './baseline-plan';
 import { composeFootballPlan } from './football-composition';
 import { composeGoalkeeperPlan } from './goalkeeper-composition';
 import { refinePlanWithPreferences } from './preferred-composition';
+import { is16OrOlder } from '@/lib/age';
 import { getWeather, type WeatherSnapshot } from '@/lib/weather';
 
 // exported for tests
@@ -152,7 +153,9 @@ export async function ensureTodayPlan(
   };
 
   // No consent, no transfer: gates every call that sends the profile out.
-  const useAi = isAiConfigured() && profileRow?.ai_consent === true;
+  // Under 16 the user's own consent is not enough, so there is no AI at all.
+  const useAi =
+    isAiConfigured() && profileRow?.ai_consent === true && is16OrOlder(profileRow.age);
 
   // 2. Reuse today's plan unless we're forced to regenerate OR the cached
   // plan is in a different language than what the user is now viewing.

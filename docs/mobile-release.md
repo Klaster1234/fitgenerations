@@ -55,6 +55,18 @@ subject; the stores expect a reaction within 24 hours.
 The web code of this branch must be live before the App Store review: the reminder and the
 offline copy are drawn by the website, and the installed app only provides the native side.
 
+## Users under 16
+
+The stores get no 13+ limit; the app accepts ages from 6. Until somebody gives an age of 16 or more,
+AI, training notes and videos are off (`src/lib/age.ts`), because the app does not verify a parent's
+consent (GDPR, Article 8) and Google Play does not allow sending children's data to a service that
+is not approved for them. The age question must stay neutral: no preset value and no hint that a
+certain age unlocks something.
+
+Risk in Google Play: with children in the target audience the Families policy applies, and Google
+has rejected apps built like `android/` (Trusted Web Activity) under it
+(https://github.com/GoogleChromeLabs/svgomg-twa/issues/67). Submit early enough for a second review.
+
 ## How the offline plan works
 
 `/plan` hands the visible plan to `src/lib/native.ts`, which stores it on the phone. When the

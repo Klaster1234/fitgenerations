@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AppHeader } from '@/components/app-header';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -22,10 +23,29 @@ export default async function ChallengePage({
     redirect({ href: '/', locale });
   }
 
-  const { data: profile } = userData.user
-    ? await supabase.from('profiles').select('age').eq('id', userData.user.id).maybeSingle()
-    : { data: null };
-  const isMinor = typeof profile?.age === 'number' && profile.age < 16;
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('age')
+    .eq('id', userData.user!.id)
+    .maybeSingle();
+  // Ask for the age first, the same way as /plan does.
+  if (profile?.age == null) {
+    redirect({ href: '/tutorial', locale });
+  }
+
+  const t = await getTranslations('Challenge');
+
+  if (!is16OrOlder(profile?.age)) {
+    return (
+      <>
+        <AppHeader />
+        <main className="flex-1 px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">#SmartMoveChallenge</h1>
+          <p className="mt-4 text-base">{t('notForAge')}</p>
+        </main>
+      </>
+    );
+  }
 
   const { data: videos } = await supabase
     .from('challenge_videos')
@@ -35,8 +55,6 @@ export default async function ChallengePage({
     .not('approved_at', 'is', null)
     .order('created_at', { ascending: false })
     .limit(30);
-
-  const t = await getTranslations('Challenge');
 
   type Video = {
     id: string;
@@ -70,7 +88,7 @@ export default async function ChallengePage({
           <h2 className="text-xl font-semibold">{t('submitTitle')}</h2>
           <Card className="mt-3">
             <CardContent className="p-6">
-              <SubmitForm isMinor={isMinor} />
+              <SubmitForm />
             </CardContent>
           </Card>
         </section>

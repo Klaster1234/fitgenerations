@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
 import { Button } from '@/components/ui/button';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -150,45 +151,49 @@ export default async function SettingsPage({
           </CardContent>
         </Card>
 
-        <Card className="shadow-card border-border/60 mb-6">
-          <CardContent className="p-7 sm:p-8">
-            <section className="space-y-3" aria-labelledby="preferences-heading">
-              <h2 id="preferences-heading" className="text-xl font-medium">
-                {t('preferencesTitle')}
-              </h2>
-              <p className="text-base text-muted">{t('preferencesHint')}</p>
-              <form action={updateTrainingPreferences} className="space-y-3">
-                <Label htmlFor="settings-preferences" className="sr-only">
-                  {t('preferencesTitle')}
-                </Label>
-                <textarea
-                  id="settings-preferences"
-                  name="training_preferences"
-                  defaultValue={savedPreferences}
-                  placeholder={t('preferencesPlaceholder')}
-                  maxLength={500}
-                  rows={4}
-                  className="flex w-full rounded-xl border-2 border-foreground/20 dark:border-foreground/35 bg-surface-2 px-4 py-3 text-base text-foreground shadow-sm placeholder:text-muted hover:border-foreground/40 dark:hover:border-foreground/50 transition-colors outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:bg-background resize-y"
-                />
-                <p className="text-base text-muted">{t('preferencesConsent')}</p>
-                <Button type="submit">
-                  {tc('save')}
-                </Button>
-              </form>
-            </section>
-          </CardContent>
-        </Card>
+        {is16OrOlder(profile?.age) && (
+          <>
+            <Card className="shadow-card border-border/60 mb-6">
+              <CardContent className="p-7 sm:p-8">
+                <section className="space-y-3" aria-labelledby="preferences-heading">
+                  <h2 id="preferences-heading" className="text-xl font-medium">
+                    {t('preferencesTitle')}
+                  </h2>
+                  <p className="text-base text-muted">{t('preferencesHint')}</p>
+                  <form action={updateTrainingPreferences} className="space-y-3">
+                    <Label htmlFor="settings-preferences" className="sr-only">
+                      {t('preferencesTitle')}
+                    </Label>
+                    <textarea
+                      id="settings-preferences"
+                      name="training_preferences"
+                      defaultValue={savedPreferences}
+                      placeholder={t('preferencesPlaceholder')}
+                      maxLength={500}
+                      rows={4}
+                      className="flex w-full rounded-xl border-2 border-foreground/20 dark:border-foreground/35 bg-surface-2 px-4 py-3 text-base text-foreground shadow-sm placeholder:text-muted hover:border-foreground/40 dark:hover:border-foreground/50 transition-colors outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:bg-background resize-y"
+                    />
+                    <p className="text-base text-muted">{t('preferencesConsent')}</p>
+                    <Button type="submit">
+                      {tc('save')}
+                    </Button>
+                  </form>
+                </section>
+              </CardContent>
+            </Card>
 
-        <Card className="shadow-card border-border/60 mb-6">
-          <CardContent className="p-7 sm:p-8">
-            <section className="space-y-3" aria-labelledby="ai-heading">
-              <h2 id="ai-heading" className="text-xl font-medium">
-                {tai('title')}
-              </h2>
-              <AiConsentForm consent={profile?.ai_consent ?? null} />
-            </section>
-          </CardContent>
-        </Card>
+            <Card className="shadow-card border-border/60 mb-6">
+              <CardContent className="p-7 sm:p-8">
+                <section className="space-y-3" aria-labelledby="ai-heading">
+                  <h2 id="ai-heading" className="text-xl font-medium">
+                    {tai('title')}
+                  </h2>
+                  <AiConsentForm consent={profile?.ai_consent ?? null} />
+                </section>
+              </CardContent>
+            </Card>
+          </>
+        )}
 
         <Card className="shadow-card border-border/60">
           <CardContent className="p-7 sm:p-8">

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
@@ -82,6 +83,11 @@ export async function saveOnboarding(
       {
         id: userData.user.id,
         ...parsed.data,
+        // Consents given with a higher age do not count, and Settings no longer
+        // shows the notes, so do not keep them.
+        ...(is16OrOlder(parsed.data.age)
+          ? {}
+          : { ai_consent: null, ai_consent_at: null, training_preferences: null }),
         locale,
         onboarded_at: new Date().toISOString(),
       },

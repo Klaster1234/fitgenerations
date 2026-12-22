@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 // Allow only popular video platforms - pre-validates we're dealing with safe links.
@@ -66,15 +67,12 @@ export async function submitChallengeVideo(
   const { data: userData } = await supabase.auth.getUser();
   if (!userData.user) return { ok: false, error: 'unauthorized' };
 
-  // Under-16s never land on the public wall, whatever the form says: the
-  // terms require a parent's consent for them and nothing here collects it.
   const { data: profile } = await supabase
     .from('profiles')
     .select('age')
     .eq('id', userData.user.id)
     .maybeSingle();
-  const isMinor = typeof profile?.age === 'number' && profile.age < 16;
-  const isPublic = parsed.data.isPublic && !isMinor;
+  if (!is16OrOlder(profile?.age)) return { ok: false, error: 'unauthorized' };
 
   const country = parsed.data.locale ? LOCALE_TO_COUNTRY[parsed.data.locale] : null;
 
@@ -82,7 +80,7 @@ export async function submitChallengeVideo(
     user_id: userData.user.id,
     url: parsed.data.url,
     caption: parsed.data.caption ?? null,
-    is_public: isPublic,
+    is_public: parsed.data.isPublic,
     country,
   });
 

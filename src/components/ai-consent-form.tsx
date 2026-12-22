@@ -10,7 +10,6 @@ export async function AiConsentForm({ consent }: { consent: boolean | null }) {
     <form action="/api/ai-consent" method="post" className="space-y-3">
       <p className="text-base">{t('body')}</p>
       <p className="text-base">
-        {t('minor')}{' '}
         <Link href="/privacy" className="underline underline-offset-4">
           {t('privacyLink')}
         </Link>

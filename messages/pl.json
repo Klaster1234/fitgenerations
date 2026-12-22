@@ -121,6 +121,7 @@
     "email": "E-mail",
     "password": "Hasło",
     "passwordHint": "Co najmniej 8 znaków",
+    "parentHint": "Masz mniej niż 16 lat? Poproś rodzica lub opiekuna, żeby założył konto na swój adres e-mail.",
     "loginCta": "Zaloguj",
     "signupCta": "Załóż konto",
     "noAccount": "Nie masz jeszcze konta?",
@@ -321,7 +322,7 @@
     "feedTitle": "Ostatnie filmy",
     "feedEmpty": "Bądź pierwszy/pierwsza. Pokaż, jak to się robi.",
     "watchCta": "Zobacz",
-    "publicMinorNote": "Masz mniej niż 16 lat, więc film nie trafi na publiczną tablicę.",
+    "notForAge": "Filmy nie są dostępne dla osób w Twoim wieku.",
     "report": "Zgłoś",
     "termsNote": "Wysyłając link, akceptujesz <terms>regulamin</terms>."
   },
@@ -384,7 +385,7 @@
     "lastUpdated": "Ostatnia aktualizacja: 2026-12-22",
     "ai": "Usługa AI. Tylko za zgodą wysyłamy wiek, kondycję, zainteresowania, sprzęt, cele, miasto, rolę, informację o treningu w parze i notatki treningowe do Groq. Firma przetwarza je w USA na podstawie umowy powierzenia ze standardowymi klauzulami umownymi. Groq nie używa ich do trenowania modeli AI, a może je przechowywać do 30 dni, aby usuwać awarie i wyjaśniać nadużycia. Adres e-mail i numer użytkownika nie są wysyłane. Plan jest propozycją, a nie poradą medyczną, i nie wywołuje skutków prawnych.",
     "onPhone": "Na telefonie. W aplikacji na iPhone'a plan na dziś i godzina przypomnienia są zapisane w telefonie. Godziny przypomnienia nie otrzymujemy. Wylogowanie albo usunięcie konta kasuje jedno i drugie.",
-    "children": "Dzieci. Osoby poniżej 16 roku życia mogą korzystać z aplikacji tylko za zgodą rodzica lub opiekuna. Ich filmy nigdy nie trafiają na publiczną tablicę."
+    "children": "Dzieci. Osoby poniżej 16 roku życia mogą korzystać z aplikacji tylko za zgodą rodzica lub opiekuna. Usługa AI, notatki treningowe i filmy są dla nich wyłączone."
   },
   "Terms": {
     "title": "Regulamin",
@@ -523,7 +524,6 @@
   "AiConsent": {
     "title": "Czy AI ma dopasować Twój plan?",
     "body": "Aby dopasować plan, aplikacja wysyła Twoje odpowiedzi (wiek, kondycja, zainteresowania, sprzęt, cele, miasto, rola, trening w parze) i Twoje notatki treningowe do Groq, usługi AI w USA. Adres e-mail nie jest wysyłany. Jeśli odmówisz, nadal dostaniesz plan na każdy dzień, ale bez AI i bez uwzględnienia notatek. Możesz to zmienić w każdej chwili w Ustawieniach.",
-    "minor": "Jeśli masz mniej niż 16 lat, zdecyduj razem z rodzicem lub opiekunem.",
     "privacyLink": "Polityka prywatności",
     "allow": "Tak, użyj AI",
     "decline": "Nie, dziękuję",

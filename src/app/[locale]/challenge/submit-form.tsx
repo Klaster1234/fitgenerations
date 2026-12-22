@@ -10,7 +10,7 @@ import { submitChallengeVideo, type SubmitState } from './actions';
 
 const initialState: SubmitState = { ok: false };
 
-export function SubmitForm({ isMinor = false }: { isMinor?: boolean }) {
+export function SubmitForm() {
   const t = useTranslations('Challenge');
   const tc = useTranslations('Common');
   const locale = useLocale();
@@ -48,21 +48,16 @@ export function SubmitForm({ isMinor = false }: { isMinor?: boolean }) {
 
       {/* Senior-friendly checkbox: label is fully clickable (browser default),
           padding bumped for 44px+ touch target, text bumped to base. */}
-      {/* Public wall is opt-in (unticked by default). Under-16s don't get
-          the option at all; the server action enforces the same rule. */}
-      {isMinor ? (
-        <p className="text-base text-muted py-3">{t('publicMinorNote')}</p>
-      ) : (
-        <label className="inline-flex items-center gap-3 text-base py-3 cursor-pointer">
-          <input
-            type="checkbox"
-            name="isPublic"
-            value="true"
-            className="h-6 w-6 shrink-0 accent-brand cursor-pointer"
-          />
-          <span>{t('publicLabel')}</span>
-        </label>
-      )}
+      {/* Public wall is opt-in (unticked by default). */}
+      <label className="inline-flex items-center gap-3 text-base py-3 cursor-pointer">
+        <input
+          type="checkbox"
+          name="isPublic"
+          value="true"
+          className="h-6 w-6 shrink-0 accent-brand cursor-pointer"
+        />
+        <span>{t('publicLabel')}</span>
+      </label>
 
       {state.error && (
         <p role="alert" className="text-sm text-danger" aria-live="polite">

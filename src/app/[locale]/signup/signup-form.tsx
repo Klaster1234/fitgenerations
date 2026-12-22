@@ -51,6 +51,8 @@ export function SignupForm() {
         </p>
       </div>
 
+      <p className="text-base text-muted">{t('parentHint')}</p>
+
       {/* Trainer self-declaration. When ticked, profile.role is set to
           'trainer' on signup and the user lands on /trainer after signup
           instead of /plan. Senior-friendly checkbox: 24px box, label

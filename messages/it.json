@@ -121,6 +121,7 @@
     "email": "Email",
     "password": "Password",
     "passwordHint": "Almeno 8 caratteri",
+    "parentHint": "Hai meno di 16 anni? Chiedi a un genitore o tutore di creare l'account con il proprio indirizzo e-mail.",
     "loginCta": "Accedi",
     "signupCta": "Crea account",
     "noAccount": "Non hai ancora un account?",
@@ -321,7 +322,7 @@
     "feedTitle": "Video recenti",
     "feedEmpty": "Sii il primo a condividere. Falla contare.",
     "watchCta": "Guarda",
-    "publicMinorNote": "Hai meno di 16 anni, quindi il video non apparirà nel feed pubblico.",
+    "notForAge": "I video non sono disponibili per la tua età.",
     "report": "Segnala",
     "termsNote": "Inviando un link accetti i <terms>termini di servizio</terms>."
   },
@@ -384,7 +385,7 @@
     "lastUpdated": "Ultimo aggiornamento: 2026-12-22",
     "ai": "Servizio di AI. Solo se accetti, inviamo età, livello di forma, interessi, attrezzatura, obiettivi, città, ruolo, allenamento in coppia e note di allenamento a Groq, che li tratta negli Stati Uniti sulla base di un accordo sul trattamento dei dati con clausole contrattuali standard. Groq non li usa per addestrare modelli di AI e può conservarli fino a 30 giorni per risolvere guasti o verificare abusi. Il tuo indirizzo email e il numero utente non vengono inviati. Il piano è un suggerimento, non un parere medico, e non ha effetti giuridici per te.",
     "onPhone": "Sul tuo telefono. Nell'app per iPhone il piano di oggi e l'orario del promemoria sono salvati sul telefono. Non riceviamo l'orario del promemoria. Uscendo dall'account o cancellandolo vengono rimossi entrambi.",
-    "children": "Minori. Chi ha meno di 16 anni può usare l'app solo con il consenso di un genitore o tutore. I suoi video non appaiono mai nel feed pubblico."
+    "children": "Minori. Chi ha meno di 16 anni può usare l'app solo con il consenso di un genitore o tutore. Per loro il servizio di AI, le note di allenamento e i video sono disattivati."
   },
   "Terms": {
     "title": "Termini di servizio",
@@ -523,7 +524,6 @@
   "AiConsent": {
     "title": "Vuoi che l'AI adatti il tuo piano?",
     "body": "Per adattare il piano, l'app invia le tue risposte (età, livello di forma, interessi, attrezzatura, obiettivi, città, ruolo, allenamento in coppia) e le tue note di allenamento a Groq, un servizio di AI negli Stati Uniti. Il tuo indirizzo email non viene inviato. Se rifiuti, ricevi comunque un piano ogni giorno, ma senza AI e senza tenere conto delle note. Puoi cambiare idea in qualsiasi momento nelle Impostazioni.",
-    "minor": "Se hai meno di 16 anni, decidi insieme a un genitore o tutore.",
     "privacyLink": "Informativa sulla privacy",
     "allow": "Sì, usa l'AI",
     "decline": "No, grazie",

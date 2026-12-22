@@ -5,6 +5,7 @@ import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
 import { CoachingSection } from '@/components/coaching-section';
 import { DIFF_STYLE, DIFF_LABEL, normDifficulty } from '@/lib/difficulty';
+import { is16OrOlder } from '@/lib/age';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -64,7 +65,7 @@ export default async function PlanPage({
   // 6-step form. Returning, fully-onboarded users skip both.
   const { data: onboardingState } = await supabase
     .from('profiles')
-    .select('onboarded_at, trains_with_partner, interests, is_goalkeeper, group_code, ai_consent')
+    .select('onboarded_at, trains_with_partner, interests, is_goalkeeper, group_code, ai_consent, age')
     .eq('id', userId)
     .maybeSingle();
   if (!onboardingState?.onboarded_at) {
@@ -226,7 +227,7 @@ export default async function PlanPage({
           </div>
         </header>
 
-        {onboardingState?.ai_consent == null && (
+        {onboardingState?.ai_consent == null && is16OrOlder(onboardingState?.age) && (
           <Card className="mb-6 border-2 border-brand/30">
             <CardHeader>
               <CardTitle className="text-xl">{tai('title')}</CardTitle>

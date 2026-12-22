@@ -20,8 +20,8 @@ const exercises = ['warmup', 'football_drill', 'football_game', 'mobility', 'coo
   }),
 );
 
-function fakeDb(ai_consent: boolean | null) {
-  const profile = { age: 40, interests: ['football'], training_preferences: 'sore knee', ai_consent };
+function fakeDb(ai_consent: boolean | null, age: number | null = 40) {
+  const profile = { age, interests: ['football'], training_preferences: 'sore knee', ai_consent };
   return {
     from: (table: string) => {
       const query: Record<string, unknown> = {
@@ -47,9 +47,16 @@ describe('AI consent', () => {
     expect(refinePlanWithPreferences).not.toHaveBeenCalled();
   });
 
-  it('uses the AI provider after consent', async () => {
+  it.each([8, 15, null])('sends nothing at age %s, even with consent', async (age) => {
+    const result = await ensureTodayPlan(fakeDb(true, age), 'u1');
+    expect(result).toMatchObject({ ok: true, source: 'baseline' });
+    expect(generatePlan).not.toHaveBeenCalled();
+    expect(refinePlanWithPreferences).not.toHaveBeenCalled();
+  });
+
+  it.each([16, 40])('uses the AI provider after consent at age %s', async (age) => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    await ensureTodayPlan(fakeDb(true), 'u1');
+    await ensureTodayPlan(fakeDb(true, age), 'u1');
     expect(generatePlan).toHaveBeenCalledOnce();
     expect(refinePlanWithPreferences).toHaveBeenCalledOnce();
   });
