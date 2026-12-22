@@ -1,6 +1,6 @@
 -- Run on a local database only: supabase test db
 begin;
-select plan(13);
+select plan(16);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'owner@example.com'),
@@ -29,10 +29,11 @@ select is((select count(*) from public.profiles where id <> auth.uid()), 0::bigi
 select is((select count(*) from public.challenge_videos), 0::bigint, 'reviewer cannot read waiting videos past the function');
 select public.review_video('00000000-0000-0000-0000-000000000001', true);
 select public.review_video('00000000-0000-0000-0000-000000000002', false);
-select public.review_video('00000000-0000-0000-0000-000000000003', true);
+select throws_ok($$select public.review_video('00000000-0000-0000-0000-000000000003', true)$$, 'P0002', null, 'private video cannot be published');
 select is_empty('select * from public.pending_videos()', 'list is empty after the review');
 select results_eq('select url from public.challenge_videos', array['https://youtu.be/1'], 'only the approved video is public');
-select public.review_video('00000000-0000-0000-0000-000000000001', false);
+select throws_ok($$select public.review_video('00000000-0000-0000-0000-000000000001', false)$$, 'P0002', null, 'a second, different decision is refused');
+select lives_ok($$select public.review_video('00000000-0000-0000-0000-000000000001', true)$$, 'the same decision twice is fine');
 select is((select count(*) from public.challenge_videos), 1::bigint, 'a decided video cannot be changed');
 
 reset role;

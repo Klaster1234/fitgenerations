@@ -48,8 +48,9 @@ where user_id = (select id from auth.users where email = 'reviewer@example.com')
 
 Nobody is notified about new videos, so check the page regularly. Reports arrive at
 kontakt@zieloneslaskie.pl with the video number in the subject; the stores expect a reaction within
-24 hours. A published video can be taken down only in Supabase: clear `approved_at` or delete the row
-in `challenge_videos`.
+24 hours. A published video can be taken down only in Supabase, in `challenge_videos`: clear
+`approved_at` and set `is_public` to false, or delete the row. Clearing `approved_at` alone puts the
+video back on the reviewer's list.
 
 The database rules have their own test. Run it on a local database: `supabase test db`.
 

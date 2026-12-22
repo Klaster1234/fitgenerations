@@ -48,6 +48,13 @@ begin
      set approved_at = case when p_approve then now() end,
          is_public = p_approve
    where v.id = p_id and v.is_public and v.approved_at is null;
+  -- Somebody else decided first. A repeated click with the same decision is fine.
+  if not found and not exists (
+    select 1 from public.challenge_videos v
+     where v.id = p_id and v.is_public = p_approve and (v.approved_at is not null) = p_approve
+  ) then
+    raise exception 'video is not waiting' using errcode = 'P0002';
+  end if;
 end;
 $$;
 
