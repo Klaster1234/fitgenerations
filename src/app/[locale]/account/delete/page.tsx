@@ -14,7 +14,8 @@ export default async function DeleteAccountPage({
   setRequestLocale(locale);
 
   // Public on purpose: Google Play links here, and people who never signed up
-  // have data to delete too.
+  // have data to delete too. The sign-in line keeps a signed-out account owner
+  // from deleting only the temporary profile of this visit.
   const supabase = await createSupabaseServerClient();
   const { data: userData } = await supabase.auth.getUser();
 
@@ -42,13 +43,15 @@ export default async function DeleteAccountPage({
 
           <Card className="shadow-card border-border/60">
             <CardContent className="p-7 sm:p-8">
-              {userData.user ? (
-                <DeleteAccountForm />
-              ) : (
-                <Link href="/login" className="text-brand underline underline-offset-4">
-                  {ta('loginLink')}
-                </Link>
+              {userData.user?.is_anonymous !== false && (
+                <p className="mb-6 text-base">
+                  {ta('haveAccount')}{' '}
+                  <Link href="/login" className="text-brand underline underline-offset-4">
+                    {ta('loginLink')}
+                  </Link>
+                </p>
               )}
+              <DeleteAccountForm />
             </CardContent>
           </Card>
         </div>
