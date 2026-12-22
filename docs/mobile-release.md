@@ -25,11 +25,33 @@ on the plan page.
 
 ## Videos in #SmartMoveChallenge
 
-A public video waits until somebody from the project approves it. In Supabase open the table
-`challenge_videos`, watch the link, and set `approved_at` to the current time. To take a video
-down, clear `approved_at` or delete the row. Nobody is notified about new videos, so check the
-table regularly. Reports arrive at kontakt@zieloneslaskie.pl with the video number in the
-subject; the stores expect a reaction within 24 hours.
+A public video waits until the reviewer approves it at
+https://fgst.zieloneslaskie.pl/pl/challenge/review. The page lists only the waiting videos (link,
+caption, date) and does not show who sent them. **Approve** publishes the video, **Hide** takes it
+off the list for good. The reviewer needs an ordinary account in the app and no access to Supabase.
+
+To set it up, run `supabase/migrations/0040_video_reviewers.sql` in the Supabase SQL editor before
+deploying. To add a reviewer, wait until they confirm that they can log in to the app, then run:
+
+```sql
+insert into public.video_reviewers
+select id from auth.users where email = 'reviewer@example.com'
+returning user_id;
+```
+
+One row must come back; none means there is no account with that address. To remove a reviewer:
+
+```sql
+delete from public.video_reviewers
+where user_id = (select id from auth.users where email = 'reviewer@example.com');
+```
+
+Nobody is notified about new videos, so check the page regularly. Reports arrive at
+kontakt@zieloneslaskie.pl with the video number in the subject; the stores expect a reaction within
+24 hours. A published video can be taken down only in Supabase: clear `approved_at` or delete the row
+in `challenge_videos`.
+
+The database rules have their own test. Run it on a local database: `supabase test db`.
 
 ## Android: what is left once the Play Console account exists
 

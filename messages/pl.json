@@ -530,5 +530,14 @@
     "turnOff": "Wyłącz AI",
     "statusOn": "AI jest włączone.",
     "statusOff": "AI jest wyłączone."
+  },
+  "VideoReview": {
+    "title": "Filmy do sprawdzenia",
+    "intro": "Otwórz link i obejrzyj cały film. „Zatwierdź” pokazuje go wszystkim. „Ukryj” usuwa go z tej listy i tutaj nie da się tego cofnąć.",
+    "empty": "Żaden film nie czeka.",
+    "approve": "Zatwierdź",
+    "hide": "Ukryj",
+    "noAccess": "Ta strona jest tylko dla osoby, która sprawdza filmy.",
+    "login": "Zaloguj się"
   }
 }

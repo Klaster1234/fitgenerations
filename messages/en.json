@@ -530,5 +530,14 @@
     "turnOff": "Turn AI off",
     "statusOn": "AI is on.",
     "statusOff": "AI is off."
+  },
+  "VideoReview": {
+    "title": "Videos to check",
+    "intro": "Open the link and watch the whole video. \"Approve\" shows it to everyone. \"Hide\" removes it from this list and cannot be undone here.",
+    "empty": "No videos are waiting.",
+    "approve": "Approve",
+    "hide": "Hide",
+    "noAccess": "This page is only for the person who checks videos.",
+    "login": "Log in"
   }
 }
