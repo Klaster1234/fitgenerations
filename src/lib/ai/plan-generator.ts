@@ -1,4 +1,5 @@
 import 'server-only';
+import Groq from 'groq-sdk';
 import { z } from 'zod';
 import { AI_MODEL, createAiClient, isAiConfigured, providerExtras } from './client';
 import type { WeatherSnapshot } from '@/lib/weather';
@@ -124,12 +125,26 @@ const jsonSchema = {
 
 // --- Generator ------------------------------------------------------------
 
-export async function generatePlan(args: {
+type PlanRequest = {
   profile: Profile;
   weather: WeatherSnapshot | null;
   date: string; // YYYY-MM-DD
   catalogue: ExerciseCandidate[];
-}): Promise<GeneratedPlan> {
+};
+
+export async function generatePlan(args: PlanRequest): Promise<GeneratedPlan> {
+  try {
+    return await requestPlan(args);
+  } catch (err) {
+    // A malformed answer (ours to detect, or the provider's 400 when the output
+    // misses the schema) is usually fine on a second try. Rate limits, outages
+    // and bad keys are not: the SDK has already retried what is worth retrying.
+    if (err instanceof Groq.APIError && err.status !== 400) throw err;
+    return requestPlan(args);
+  }
+}
+
+async function requestPlan(args: PlanRequest): Promise<GeneratedPlan> {
   if (!isAiConfigured()) {
     throw new Error('AI_API_KEY not configured');
   }
@@ -169,7 +184,7 @@ export async function generatePlan(args: {
       { role: 'system', content: SYSTEM_PROMPT },
       {
         role: 'user',
-        content: `Build today's plan for this user. Respond with JSON only.\n\n${JSON.stringify(userPayload, null, 2)}`,
+        content: `Build today's plan for this user. Respond with JSON only.\n\n${JSON.stringify(userPayload)}`,
       },
     ],
   });

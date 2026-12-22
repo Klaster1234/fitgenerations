@@ -74,11 +74,32 @@ export type DailyPlan = {
   // copy is in the right language. Added in migration 0008.
   locale: Profile['locale'];
   created_at: string;
+  updated_at: string;
 };
+
+const BASELINE_MODEL = 'baseline-template';
+const AI_RETRY_AFTER_MS = 60_000;
 
 export type EnsurePlanResult =
   | { ok: true; plan: DailyPlan; cached: boolean; source: 'ai' | 'baseline' }
   | { ok: false; error: 'catalogue_unavailable' | 'save_failed' };
+
+/**
+ * True when the AI failed earlier today and it is worth asking again: not right
+ * after the failure, and not once an exercise is done, because a new plan would
+ * swap the exercises under the user.
+ */
+async function shouldRetryAi(supabase: SupabaseClient, plan: DailyPlan): Promise<boolean> {
+  if (plan.ai_model !== BASELINE_MODEL) return false;
+  if (Date.now() - Date.parse(plan.updated_at) < AI_RETRY_AFTER_MS) return false;
+  const { data } = await supabase
+    .from('activity_logs')
+    .select('id')
+    .eq('user_id', plan.user_id)
+    .eq('log_date', plan.plan_date)
+    .limit(1);
+  return data?.length === 0;
+}
 
 /**
  * Ensure today's plan exists for `userId`. Generates and persists when missing
@@ -147,7 +168,7 @@ export async function ensureTodayPlan(
     if (existing) {
       const cached = existing as DailyPlan;
       const sameLocale = cached.locale === profile.locale;
-      if (sameLocale) {
+      if (sameLocale && !(useAi && (await shouldRetryAi(supabase, cached)))) {
         return { ok: true, plan: cached, cached: true, source: 'ai' };
       }
       // Fall through to regeneration. The upsert at the end will replace
@@ -303,7 +324,7 @@ export async function ensureTodayPlan(
     weather: weather as unknown as Record<string, unknown> | null,
     items: aiPlan.items,
     ai_summary: `${aiPlan.greeting}\n\n${aiPlan.motivation}`,
-    ai_model: source === 'ai' ? AI_MODEL : 'baseline-template',
+    ai_model: source === 'ai' ? AI_MODEL : BASELINE_MODEL,
     locale: profile.locale,
   };
 

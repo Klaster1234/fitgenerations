@@ -166,7 +166,7 @@ export async function refinePlanWithPreferences(args: {
         { role: 'system', content: SYSTEM_PROMPT },
         {
           role: 'user',
-          content: `Choose one slug per slot. Respond with JSON {"slugs":[...]} only.\n\n${JSON.stringify(payload, null, 2)}`,
+          content: `Choose one slug per slot. Respond with JSON {"slugs":[...]} only.\n\n${JSON.stringify(payload)}`,
         },
       ],
     });

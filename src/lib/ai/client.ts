@@ -24,6 +24,7 @@ import Groq from 'groq-sdk';
  */
 const DEFAULT_BASE_URL = 'https://api.groq.com';
 const DEFAULT_MODEL = 'openai/gpt-oss-120b';
+const MAX_WAIT_SECONDS = 20;
 
 /**
  * groq-sdk appends `/openai/v1` to the base URL itself, so a base that already
@@ -52,7 +53,20 @@ export function createAiClient(): Groq {
   if (!key) {
     throw new Error('No inference key configured (AI_API_KEY or GROQ_API_KEY)');
   }
-  return new Groq({ apiKey: key, baseURL: AI_BASE_URL });
+  return new Groq({ apiKey: key, baseURL: AI_BASE_URL, maxRetries: 1, fetch: fetchWithShortWaits });
+}
+
+/**
+ * The SDK sleeps for as long as `retry-after` says, and once the daily quota is
+ * used up that is many minutes with the plan page hanging. Wait out the
+ * per-minute limit only.
+ */
+export async function fetchWithShortWaits(url: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, init);
+  if (!(Number(res.headers.get('retry-after')) > MAX_WAIT_SECONDS)) return res;
+  const headers = new Headers(res.headers);
+  headers.set('x-should-retry', 'false');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
 /**
