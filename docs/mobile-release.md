@@ -26,9 +26,10 @@ on the plan page.
 ## Videos in #SmartMoveChallenge
 
 A public video waits until the reviewer approves it at
-https://fgst.zieloneslaskie.pl/pl/challenge/review. The page lists only the waiting videos (link,
-caption, date) and does not show who sent them. **Approve** publishes the video, **Hide** takes it
-off the list for good. The reviewer needs an ordinary account in the app and no access to Supabase.
+https://fgst.zieloneslaskie.pl/pl/challenge/review. The page lists the waiting and the
+published videos (link, caption, date) and does not show who sent them. **Approve** publishes a
+waiting video. **Hide** takes a waiting or published one down for good; the
+link stays in the database as a private one. The reviewer needs an ordinary account in the app and no access to Supabase.
 
 To set it up, run `supabase/migrations/0040_video_reviewers.sql` in the Supabase SQL editor before
 deploying. To add a reviewer, wait until they confirm that they can log in to the app, then run:
@@ -48,9 +49,8 @@ where user_id = (select id from auth.users where email = 'reviewer@example.com')
 
 Nobody is notified about new videos, so check the page regularly. Reports arrive at
 kontakt@zieloneslaskie.pl with the video number in the subject; the stores expect a reaction within
-24 hours. A published video can be taken down only in Supabase, in `challenge_videos`: clear
-`approved_at` and set `is_public` to false, or delete the row. Clearing `approved_at` alone puts the
-video back on the reviewer's list.
+24 hours. To take the video down, find the same number under **Published** on the review page and
+choose **Hide**.
 
 The database rules have their own test. Run it on a local database: `supabase test db`.
 

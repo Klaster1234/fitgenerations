@@ -533,8 +533,12 @@
   },
   "VideoReview": {
     "title": "Videos to check",
-    "intro": "Open the link and watch the whole video. \"Approve\" shows it to everyone. \"Hide\" removes it from this list and cannot be undone here.",
+    "intro": "Open the link and watch the whole video. \"Approve\" shows it to everyone. \"Hide\" takes it off this page and the public list, and cannot be undone here.",
+    "waiting": "Waiting",
     "empty": "No videos are waiting.",
+    "published": "Published",
+    "publishedEmpty": "No videos are published.",
+    "number": "Video number: {id}",
     "approve": "Approve",
     "hide": "Hide",
     "noAccess": "This page is only for the person who checks videos.",
