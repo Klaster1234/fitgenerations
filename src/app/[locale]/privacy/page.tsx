@@ -1,12 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-/**
- * GDPR privacy notice. Server Component - all copy is sourced from the
- * Privacy translation namespace. The visible-on-page template banner is
- * intentional: this scaffolding ships before WP2 alfa so the project has a
- * link target, but the prose must be reviewed by a lawyer before real
- * participants enrol.
- */
+/** GDPR privacy notice. All copy comes from the Privacy translation namespace. */
 export default async function PrivacyPage({
   params,
 }: {
@@ -16,27 +10,25 @@ export default async function PrivacyPage({
   setRequestLocale(locale);
   const t = await getTranslations('Privacy');
 
-  const sections: Array<{ heading: string; body: string }> = [
-    { heading: t('controller'), body: t('controller') },
-    { heading: t('dataCollected'), body: t('dataCollected') },
-    { heading: t('purpose'), body: t('purpose') },
-    { heading: t('legalBasis'), body: t('legalBasis') },
-    { heading: t('retention'), body: t('retention') },
-    { heading: t('rights'), body: t('rights') },
-    { heading: t('thirdParties'), body: t('thirdParties') },
-    { heading: t('contact'), body: t('contact') },
-  ];
+  const sections = (
+    [
+      'controller',
+      'dataCollected',
+      'purpose',
+      'legalBasis',
+      'ai',
+      'thirdParties',
+      'onPhone',
+      'retention',
+      'rights',
+      'children',
+      'contact',
+    ] as const
+  ).map((key) => ({ body: t(key) }));
 
   return (
     <main className="flex-1 px-6 py-10">
       <article className="max-w-2xl mx-auto">
-        <p
-          className="mb-6 rounded-xl border-2 border-accent/30 bg-accent/5 px-4 py-3 text-sm font-semibold text-accent"
-          role="note"
-        >
-          {t('templateNotice')}
-        </p>
-
         <header className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {t('title')}

@@ -86,7 +86,7 @@ export function CookieConsent() {
         {t('message')}{' '}
         <Link
           href="/privacy"
-          className="font-semibold text-brand hover:text-brand-dark underline underline-offset-2"
+          className="font-semibold text-brand-dark dark:text-brand hover:text-brand-dark underline underline-offset-2"
         >
           {t('privacyLink')}
         </Link>

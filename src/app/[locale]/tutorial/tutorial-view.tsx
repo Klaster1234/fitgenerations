@@ -73,7 +73,7 @@ export function TutorialView() {
       {/* Slide card */}
       <div className="rounded-card border border-border/60 bg-surface shadow-card p-8 sm:p-12 text-center">
         <div
-          className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-brand-light text-brand mb-7 shadow-soft"
+          className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-brand-light text-brand-dark dark:text-brand mb-7 shadow-soft"
           aria-hidden
         >
           <Icon className="w-10 h-10" strokeWidth={2.25} />

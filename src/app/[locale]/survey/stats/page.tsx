@@ -33,7 +33,7 @@ export default async function SurveyStatsPage({
       <AppHeader />
       <main className="flex-1 px-6 py-10 max-w-3xl mx-auto w-full">
         <header className="mb-10 text-center">
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand mb-3">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand-dark dark:text-brand mb-3">
             {t('eyebrow')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -56,7 +56,7 @@ export default async function SurveyStatsPage({
                 <CardContent className="p-6 flex items-center gap-5">
                   <p
                     className={`min-w-16 text-center text-5xl font-bold tabular-nums ${
-                      total > 0 ? 'text-brand' : 'text-foreground/25'
+                      total > 0 ? 'text-brand-dark dark:text-brand' : 'text-foreground/25'
                     }`}
                   >
                     {total}

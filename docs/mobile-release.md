@@ -13,6 +13,24 @@ Capacitor package changes.
 
 The app ID cannot be changed after the first upload.
 
+## Before the first deploy of this branch
+
+Run `supabase/migrations/0038_ai_consent_and_video_review.sql` and `0039_exercises_uk_names.sql`
+in the Supabase SQL editor **before** merging. Without 0038 the plan page cannot read the
+profile and the first questions cannot be saved. The version that is live now keeps working
+after the migrations.
+
+Everyone who already uses the app gets the plan without AI until they answer the new question
+on the plan page.
+
+## Videos in #SmartMoveChallenge
+
+A public video waits until somebody from the project approves it. In Supabase open the table
+`challenge_videos`, watch the link, and set `approved_at` to the current time. To take a video
+down, clear `approved_at` or delete the row. Nobody is notified about new videos, so check the
+table regularly. Reports arrive at kontakt@zieloneslaskie.pl with the video number in the
+subject; the stores expect a reaction within 24 hours.
+
 ## Android: what is left once the Play Console account exists
 
 1. Create the upload key and keep it outside the repository, with a backup. The command asks for a password:

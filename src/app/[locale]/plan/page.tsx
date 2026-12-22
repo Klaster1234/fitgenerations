@@ -1,5 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
 import { CoachingSection } from '@/components/coaching-section';
 import { DIFF_STYLE, DIFF_LABEL, normDifficulty } from '@/lib/difficulty';
@@ -62,7 +64,7 @@ export default async function PlanPage({
   // 6-step form. Returning, fully-onboarded users skip both.
   const { data: onboardingState } = await supabase
     .from('profiles')
-    .select('onboarded_at, trains_with_partner, interests, is_goalkeeper, group_code')
+    .select('onboarded_at, trains_with_partner, interests, is_goalkeeper, group_code, ai_consent')
     .eq('id', userId)
     .maybeSingle();
   if (!onboardingState?.onboarded_at) {
@@ -123,6 +125,7 @@ export default async function PlanPage({
   const tc = await getTranslations('Common');
   const to = await getTranslations('Onboarding');
   const tn = await getTranslations('Native');
+  const tai = await getTranslations('AiConsent');
 
   // Build set of exercise slugs done today.
   type DoneRow = { exercises: { slug: string } | { slug: string }[] | null };
@@ -196,12 +199,12 @@ export default async function PlanPage({
           <div>
             <h1 className="text-3xl font-bold tracking-tight">{t('todayTitle')}</h1>
             {isFootball && (
-              <span className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-warm/30 text-accent text-sm font-medium">
+              <span className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-warm/30 text-foreground text-sm font-medium">
                 <span aria-hidden="true">⚽</span> {t('footballMode')}
               </span>
             )}
             {isGoalkeeper && (
-              <span className="mt-2 ml-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-warm/30 text-accent text-sm font-medium">
+              <span className="mt-2 ml-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-warm/30 text-foreground text-sm font-medium">
                 <span aria-hidden="true">🧤</span> {t('goalkeeperMode')}
               </span>
             )}
@@ -222,6 +225,17 @@ export default async function PlanPage({
             <p className="text-xs text-muted mt-1">{t('streakLabel')}</p>
           </div>
         </header>
+
+        {onboardingState?.ai_consent == null && (
+          <Card className="mb-6 border-2 border-brand/30">
+            <CardHeader>
+              <CardTitle className="text-xl">{tai('title')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <AiConsentForm consent={null} />
+            </CardContent>
+          </Card>
+        )}
 
         {clubSession.length > 0 && (
           <section className="mb-6">
@@ -255,7 +269,7 @@ export default async function PlanPage({
                                 href={item.video_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-12 shrink-0 items-center gap-1 px-2 text-base font-semibold text-brand underline hover:text-brand-dark"
+                                className="inline-flex min-h-12 shrink-0 items-center gap-1 px-2 text-base font-semibold text-brand-dark dark:text-brand underline hover:text-brand-dark"
                               >
                                 <span aria-hidden>▸</span>
                                 <span>{tg('sessionVideo')}</span>
@@ -323,7 +337,7 @@ export default async function PlanPage({
                         <CardTitle className="text-lg">
                           {it.order}. {name}
                           {isPair && (
-                            <span className="ml-2 inline-flex items-center align-middle px-2 py-0.5 rounded-full bg-accent-warm/30 text-accent text-xs font-bold uppercase tracking-wide">
+                            <span className="ml-2 inline-flex items-center align-middle px-2 py-0.5 rounded-full bg-accent-warm/30 text-foreground text-xs font-bold uppercase tracking-wide">
                               {t('partnerBadge')}
                             </span>
                           )}
@@ -356,7 +370,7 @@ export default async function PlanPage({
                             href={ex.video_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-base font-semibold text-brand hover:text-brand-dark underline inline-flex items-center gap-1 min-h-12 px-2"
+                            className="text-base font-semibold text-brand-dark dark:text-brand hover:text-brand-dark underline inline-flex items-center gap-1 min-h-12 px-2"
                           >
                             <span aria-hidden>▸</span>
                             <span>{t('video')}</span>
@@ -415,12 +429,7 @@ export default async function PlanPage({
                 autoComplete="off"
                 className="uppercase max-w-[12rem]"
               />
-              <button
-                type="submit"
-                className="px-6 py-3 bg-brand text-white rounded-md min-h-12 text-base font-medium"
-              >
-                {tc('save')}
-              </button>
+              <Button type="submit">{tc('save')}</Button>
             </form>
             {groupCode && (
               <p className="mt-2 text-sm text-muted">{ts('groupCurrent', { code: groupCode })}</p>

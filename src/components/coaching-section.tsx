@@ -45,7 +45,7 @@ export function CoachingSection({ whyMatters, keyFocus, proTip, defaultOpen = fa
         )}
         {hasFocus && (
           <div className="flex gap-2.5">
-            <Target className="w-4 h-4 shrink-0 mt-0.5 text-brand" aria-hidden="true" />
+            <Target className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
             <div>
               <strong className="text-foreground">{t('keyFocus')}:</strong>
               <ol className="list-decimal list-inside space-y-0.5 mt-0.5 text-muted">

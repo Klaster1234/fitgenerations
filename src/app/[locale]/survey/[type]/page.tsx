@@ -71,7 +71,7 @@ export default async function SurveyFormPage({
             <CardContent className="p-10 text-center">
               <span
                 aria-hidden
-                className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand"
+                className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-brand/10 text-brand-dark dark:text-brand"
               >
                 <Check size={32} strokeWidth={2.5} />
               </span>
@@ -89,7 +89,7 @@ export default async function SurveyFormPage({
       <AppHeader />
       <main className="flex-1 px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
         <header className="mb-10">
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand mb-3">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand-dark dark:text-brand mb-3">
             {t('eyebrow')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -120,7 +120,7 @@ export default async function SurveyFormPage({
                 <div className="flex gap-3">
                   <span
                     aria-hidden
-                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand"
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand-dark dark:text-brand"
                   >
                     {index + 1}
                   </span>

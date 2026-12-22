@@ -1,10 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-/**
- * Terms of service. Same template scaffolding as /privacy - ships now so
- * the project has a link target before WP2 alfa, prose to be reviewed by a
- * lawyer before real participants enrol.
- */
+/** Terms of service. All copy comes from the Terms translation namespace. */
 export default async function TermsPage({
   params,
 }: {
@@ -27,13 +23,6 @@ export default async function TermsPage({
   return (
     <main className="flex-1 px-6 py-10">
       <article className="max-w-2xl mx-auto">
-        <p
-          className="mb-6 rounded-xl border-2 border-accent/30 bg-accent/5 px-4 py-3 text-sm font-semibold text-accent"
-          role="note"
-        >
-          {t('templateNotice')}
-        </p>
-
         <header className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {t('title')}

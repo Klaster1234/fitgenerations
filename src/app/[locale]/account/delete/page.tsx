@@ -46,7 +46,7 @@ export default async function DeleteAccountPage({
               {userData.user?.is_anonymous !== false && (
                 <p className="mb-6 text-base">
                   {ta('haveAccount')}{' '}
-                  <Link href="/login" className="text-brand underline underline-offset-4">
+                  <Link href="/login" className="text-brand-dark dark:text-brand underline underline-offset-4">
                     {ta('loginLink')}
                   </Link>
                 </p>

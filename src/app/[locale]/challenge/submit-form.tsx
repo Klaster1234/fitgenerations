@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Link } from '@/i18n/navigation';
 import { submitChallengeVideo, type SubmitState } from './actions';
 
 const initialState: SubmitState = { ok: false };
@@ -17,7 +18,7 @@ export function SubmitForm({ isMinor = false }: { isMinor?: boolean }) {
 
   if (state.ok) {
     return (
-      <p className="p-4 rounded-xl bg-brand-light text-brand-dark text-base" role="status">
+      <p className="p-4 rounded-xl bg-brand-light text-brand-darker dark:text-foreground text-base" role="status">
         {t('submitted')}
       </p>
     );
@@ -57,7 +58,7 @@ export function SubmitForm({ isMinor = false }: { isMinor?: boolean }) {
             type="checkbox"
             name="isPublic"
             value="true"
-            className="h-6 w-6 accent-brand cursor-pointer"
+            className="h-6 w-6 shrink-0 accent-brand cursor-pointer"
           />
           <span>{t('publicLabel')}</span>
         </label>
@@ -68,6 +69,16 @@ export function SubmitForm({ isMinor = false }: { isMinor?: boolean }) {
           {state.error}
         </p>
       )}
+
+      <p className="text-base text-muted">
+        {t.rich('termsNote', {
+          terms: (chunks) => (
+            <Link href="/terms" className="underline underline-offset-4">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       <Button type="submit" disabled={pending}>
         {pending ? tc('loading') : t('submitCta')}

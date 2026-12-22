@@ -35,8 +35,8 @@ export function Logo({
       >
         <Zap className={d.icon} strokeWidth={2.5} />
       </span>
-      <span className={cn('text-brand-darker whitespace-nowrap', wordmarkClassName)}>
-        Smart Tr<span className="text-brand">AI</span>ner
+      <span className={cn('text-brand-darker dark:text-foreground whitespace-nowrap', wordmarkClassName)}>
+        Smart Tr<span className="text-brand-dark dark:text-brand">AI</span>ner
       </span>
     </span>
   );
