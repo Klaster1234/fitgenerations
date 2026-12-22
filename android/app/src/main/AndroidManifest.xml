@@ -39,5 +39,16 @@
                 <data android:scheme="https" android:host="fgst.zieloneslaskie.pl" />
             </intent-filter>
         </activity>
+
+        <!-- The library switches this activity on or off at every start and crashes if it is missing. -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:excludeFromRecents="true"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
+                android:value="https://fgst.zieloneslaskie.pl/" />
+        </activity>
+
     </application>
 </manifest>
