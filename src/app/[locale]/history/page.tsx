@@ -82,19 +82,19 @@ export default async function HistoryPage({
       <div className="mt-6 grid grid-cols-3 gap-3">
         <Card>
           <CardContent className="p-4 text-center">
-            <p className="text-3xl font-bold text-brand">{streak}</p>
+            <p className="text-3xl font-bold text-brand-dark dark:text-brand">{streak}</p>
             <p className="text-sm text-muted mt-1">{t('streak')}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <p className="text-3xl font-bold text-brand">{total}</p>
+            <p className="text-3xl font-bold text-brand-dark dark:text-brand">{total}</p>
             <p className="text-sm text-muted mt-1">{t('totalWorkouts')}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
-            <p className="text-3xl font-bold text-brand">
+            <p className="text-3xl font-bold text-brand-dark dark:text-brand">
               {days.filter((d) => d.entries.length > 0).length}
             </p>
             <p className="text-sm text-muted mt-1">{t('activeDays')}</p>
@@ -120,6 +120,7 @@ export default async function HistoryPage({
           return (
             <div
               key={d.date}
+              role="img"
               className={`aspect-square rounded-md ${tints[intensity]} ring-1 ring-foreground/10 dark:ring-foreground/15`}
               title={`${d.date}: ${d.entries.length}`}
               aria-label={`${d.date}: ${d.entries.length} ${t('workouts')}`}

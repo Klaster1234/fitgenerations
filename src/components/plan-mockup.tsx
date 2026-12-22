@@ -28,7 +28,7 @@ export async function PlanMockup() {
           <span className="w-2.5 h-2.5 rounded-full bg-red-400" aria-hidden />
           <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" aria-hidden />
           <span className="w-2.5 h-2.5 rounded-full bg-green-400" aria-hidden />
-          <span className="ml-3 text-xs text-muted font-mono">fitgenerations.eu</span>
+          <span className="ml-3 text-xs text-muted font-mono">fgst.zieloneslaskie.pl</span>
         </div>
 
         <div className="p-6 sm:p-7">
@@ -59,7 +59,7 @@ export async function PlanMockup() {
           {/* AI greeting - labelled with sparkle, with left accent border */}
           <div className="relative pl-4 mb-6">
             <span className="absolute left-0 top-1 bottom-1 w-0.5 rounded-full bg-gradient-to-b from-brand to-accent" aria-hidden />
-            <div className="inline-flex items-center gap-1 mb-1.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-brand">
+            <div className="inline-flex items-center gap-1 mb-1.5 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-brand-dark dark:text-brand">
               <Sparkles className="w-3 h-3" aria-hidden />
               <span>AI</span>
             </div>
@@ -76,7 +76,7 @@ export async function PlanMockup() {
                 title: t('exercise1Title'),
                 duration: '5',
                 done: true,
-                color: 'text-brand',
+                color: 'text-brand-dark dark:text-brand',
               },
               {
                 icon: Heart,
@@ -130,7 +130,7 @@ export async function PlanMockup() {
           <div className="mt-6 pt-5 border-t border-border">
             <div className="flex items-center justify-between text-[0.7rem] font-bold tracking-[0.15em] uppercase mb-2">
               <span className="text-muted">{t('progress')}</span>
-              <span className="text-brand tabular-nums">2 / 4 ✓</span>
+              <span className="text-brand-dark dark:text-brand tabular-nums">2 / 4 ✓</span>
             </div>
             {/* Progress bar */}
             <div className="h-1.5 rounded-full bg-border overflow-hidden">

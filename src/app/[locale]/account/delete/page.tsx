@@ -2,8 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AppHeader } from '@/components/app-header';
 import { Card, CardContent } from '@/components/ui/card';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { redirect } from '@/i18n/navigation';
-import type { Locale } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 import { DeleteAccountForm } from './delete-form';
 
 export default async function DeleteAccountPage({
@@ -11,18 +10,17 @@ export default async function DeleteAccountPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { locale: rawLocale } = await params;
-  setRequestLocale(rawLocale);
-  const locale = rawLocale as Locale;
+  const { locale } = await params;
+  setRequestLocale(locale);
 
-  // Guard: an anonymous visitor has no account to delete. Send them home.
+  // Public on purpose: Google Play links here, and people who never signed up
+  // have data to delete too. The sign-in line keeps a signed-out account owner
+  // from deleting only the temporary profile of this visit.
   const supabase = await createSupabaseServerClient();
   const { data: userData } = await supabase.auth.getUser();
-  if (!userData.user || userData.user.is_anonymous) {
-    redirect({ href: '/', locale });
-  }
 
   const t = await getTranslations('Account');
+  const ta = await getTranslations('Auth');
 
   return (
     <>
@@ -45,6 +43,14 @@ export default async function DeleteAccountPage({
 
           <Card className="shadow-card border-border/60">
             <CardContent className="p-7 sm:p-8">
+              {userData.user?.is_anonymous !== false && (
+                <p className="mb-6 text-base">
+                  {ta('haveAccount')}{' '}
+                  <Link href="/login" className="text-brand-dark dark:text-brand underline underline-offset-4">
+                    {ta('loginLink')}
+                  </Link>
+                </p>
+              )}
               <DeleteAccountForm />
             </CardContent>
           </Card>

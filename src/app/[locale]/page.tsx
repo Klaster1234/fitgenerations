@@ -25,7 +25,7 @@ export default async function LandingPage({
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand text-emerald-950 shadow-soft">
             <Zap className="w-4 h-4" strokeWidth={2.5} aria-hidden />
           </span>
-          <span className="text-brand-darker dark:text-brand whitespace-nowrap max-[379px]:hidden">Smart Tr<span className="text-brand dark:text-white">AI</span>ner</span>
+          <span className="text-brand-darker dark:text-brand whitespace-nowrap max-[379px]:hidden">Smart Tr<span className="text-brand-dark dark:text-white">AI</span>ner</span>
         </Link>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <Link
@@ -37,7 +37,6 @@ export default async function LandingPage({
           <LocaleSwitcher />
           <Link
             href="/login"
-            aria-label={t('ctaSecondary')}
             className="inline-flex items-center gap-1.5 min-h-12 px-3 sm:px-5 py-2.5 rounded-pill border border-foreground/20 text-foreground font-semibold text-sm hover:border-brand hover:text-brand transition-colors whitespace-nowrap"
           >
             {/* Phones get the short "Zaloguj" so the nav never wraps or
@@ -100,7 +99,7 @@ export default async function LandingPage({
                 <span className="relative inline-block italic">
                   {t('heroPart2')}
                   <svg
-                    className="absolute -bottom-2 lg:-bottom-3 left-0 w-full h-3 lg:h-4 text-brand"
+                    className="absolute -bottom-2 lg:-bottom-3 left-0 w-full h-3 lg:h-4 text-brand-dark dark:text-brand"
                     viewBox="0 0 200 12"
                     preserveAspectRatio="none"
                     aria-hidden
@@ -179,20 +178,20 @@ export default async function LandingPage({
         />
 
         <div className="reveal-on-scroll relative max-w-4xl mx-auto px-6 py-28 sm:py-40 text-center">
-          <p className="text-[0.65rem] font-bold uppercase tracking-[0.35em] text-brand mb-10 text-glow-brand">
+          <p className="text-[0.65rem] font-bold uppercase tracking-[0.35em] text-brand-dark dark:text-brand mb-10 text-glow-brand">
             ★ {t('manifestKicker')} ★
           </p>
           <blockquote className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-medium italic leading-[1.4] tracking-[-0.01em] text-pretty">
             <span
               aria-hidden
-              className="font-display not-italic text-brand text-4xl sm:text-5xl lg:text-6xl leading-none mr-1 opacity-80"
+              className="font-display not-italic text-brand-dark dark:text-brand text-4xl sm:text-5xl lg:text-6xl leading-none mr-1 opacity-80"
             >
               &ldquo;
             </span>
             {t('manifestQuote')}
             <span
               aria-hidden
-              className="font-display not-italic text-brand text-4xl sm:text-5xl lg:text-6xl leading-none ml-1 opacity-80"
+              className="font-display not-italic text-brand-dark dark:text-brand text-4xl sm:text-5xl lg:text-6xl leading-none ml-1 opacity-80"
             >
               &rdquo;
             </span>
@@ -313,7 +312,7 @@ export default async function LandingPage({
       <section className="relative bg-surface border-y border-border">
         <div className="max-w-3xl mx-auto px-6 py-24 sm:py-32">
           <header className="text-center mb-14">
-            <p className="text-[0.65rem] font-bold uppercase tracking-[0.35em] text-brand mb-5">
+            <p className="text-[0.65rem] font-bold uppercase tracking-[0.35em] text-brand-dark dark:text-brand mb-5">
               ★ {t('faqTitle')} ★
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.025em] text-balance leading-[1.05]">
@@ -334,7 +333,7 @@ export default async function LandingPage({
                       <span className="text-pretty">{t(qKey)}</span>
                       <span
                         aria-hidden
-                        className="text-brand text-3xl leading-none shrink-0 -mt-1 transition-transform group-open:rotate-45 select-none"
+                        className="text-brand-dark dark:text-brand text-3xl leading-none shrink-0 -mt-1 transition-transform group-open:rotate-45 select-none"
                       >
                         +
                       </span>

@@ -65,7 +65,7 @@ export default async function GroupPage({
       <AppHeader />
       <main className="flex-1 px-6 py-10 max-w-3xl mx-auto w-full">
         <header className="text-center mb-8">
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand mb-3">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand-dark dark:text-brand mb-3">
             {t('eyebrow')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -115,7 +115,7 @@ export default async function GroupPage({
                                 href={item.video_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex min-h-12 shrink-0 items-center gap-1 px-2 text-base font-semibold text-brand underline hover:text-brand-dark"
+                                className="inline-flex min-h-12 shrink-0 items-center gap-1 px-2 text-base font-semibold text-brand-dark dark:text-brand underline hover:text-brand-dark"
                               >
                                 <span aria-hidden>▸</span>
                                 <span>{t('sessionVideo')}</span>
@@ -148,19 +148,19 @@ export default async function GroupPage({
           <div className="grid grid-cols-3 gap-3">
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-4xl font-bold text-brand">{stats.member_count}</p>
+                <p className="text-4xl font-bold text-brand-dark dark:text-brand">{stats.member_count}</p>
                 <p className="mt-1 text-sm text-muted">{t('members')}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-4xl font-bold text-brand">{stats.total_workouts}</p>
+                <p className="text-4xl font-bold text-brand-dark dark:text-brand">{stats.total_workouts}</p>
                 <p className="mt-1 text-sm text-muted">{t('totalWorkouts')}</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-4xl font-bold text-brand">{stats.active_today}</p>
+                <p className="text-4xl font-bold text-brand-dark dark:text-brand">{stats.active_today}</p>
                 <p className="mt-1 text-sm text-muted">{t('activeToday')}</p>
               </CardContent>
             </Card>
@@ -184,7 +184,7 @@ export default async function GroupPage({
               <a
                 href="/docs/attendance-list.docx"
                 download
-                className="inline-flex min-h-12 items-center gap-2 text-base font-semibold text-brand underline hover:text-brand-dark"
+                className="inline-flex min-h-12 items-center gap-2 text-base font-semibold text-brand-dark dark:text-brand underline hover:text-brand-dark"
               >
                 <span aria-hidden>⬇</span>
                 <span>{t('downloadAttendance')}</span>

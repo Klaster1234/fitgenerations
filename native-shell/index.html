@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Shown by the iPhone app when fgst.zieloneslaskie.pl cannot be loaded.
+     Renders the plan that src/lib/native.ts saved on the phone. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Smart TrAIner</title>
+    <style>
+      :root { color-scheme: light dark; --bg: #fafaf7; --fg: #0f172a; --card: #fff; --line: #e7e5dc; --muted: #525766; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #0a0e1a; --fg: #f1f5f9; --card: #111827; --line: #1e293b; --muted: #cbd5e1; }
+      }
+      body {
+        margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, sans-serif;
+        padding: calc(env(safe-area-inset-top) + 24px) 20px calc(env(safe-area-inset-bottom) + 24px);
+      }
+      h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 12px; }
+      h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+      h3 { font-size: 1.125rem; margin: 0; }
+      p { margin: 4px 0 0; }
+      .muted { color: var(--muted); }
+      article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 12px; }
+      button {
+        width: 100%; min-height: 48px; margin-top: 20px; border: 0; border-radius: 999px;
+        background: #10b981; color: #022c22; font: inherit; font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="heading">Smart TrAIner</h1>
+      <p id="notice" class="muted" role="status">
+        No internet connection. Brak internetu. Nessuna connessione. Немає інтернету.
+      </p>
+      <button id="retry" type="button">↻ Try again</button>
+      <div id="plan"></div>
+    </main>
+    <script>
+      (async () => {
+        const byId = (id) => document.getElementById(id);
+        let url = 'https://fgst.zieloneslaskie.pl/';
+        const retry = () => location.replace(url);
+        byId('retry').onclick = retry;
+        window.addEventListener('online', retry);
+
+        const add = (parent, tag, text, className = '') => {
+          const el = document.createElement(tag);
+          el.textContent = text;
+          el.className = className;
+          parent.append(el);
+          return el;
+        };
+
+        const { value } = await window.Capacitor.Plugins.Preferences.get({ key: 'offline-plan' });
+        if (!value) return;
+        const plan = JSON.parse(value);
+        url = plan.url;
+        document.documentElement.lang = plan.lang;
+        byId('heading').textContent = plan.heading;
+        byId('notice').textContent = plan.notice;
+        byId('retry').textContent = plan.retry;
+        for (const section of plan.sections) {
+          add(byId('plan'), 'h2', section.title);
+          for (const item of section.items) {
+            const card = add(byId('plan'), 'article', '');
+            add(card, 'h3', item.title);
+            add(card, 'p', item.detail, 'muted');
+            if (item.note) add(card, 'p', item.note);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

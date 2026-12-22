@@ -21,7 +21,7 @@ export default async function LoginPage({
       <main className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-light text-brand mb-5 shadow-soft">
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-light text-brand-dark dark:text-brand mb-5 shadow-soft">
               <LogIn className="w-7 h-7" strokeWidth={2.25} aria-hidden />
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -39,7 +39,7 @@ export default async function LoginPage({
             {t('noAccount')}{' '}
             <Link
               href="/signup"
-              className="font-semibold text-brand hover:text-brand-dark underline underline-offset-2"
+              className="font-semibold text-brand-dark dark:text-brand hover:text-brand-dark underline underline-offset-2"
             >
               {t('signupLink')}
             </Link>

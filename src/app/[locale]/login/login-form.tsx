@@ -68,7 +68,7 @@ export function LoginForm() {
             <p className="mt-2 text-sm text-foreground/85">
               <Link
                 href="/signup"
-                className="font-semibold text-brand hover:text-brand-dark underline underline-offset-2"
+                className="font-semibold text-brand-dark dark:text-brand hover:text-brand-dark underline underline-offset-2"
               >
                 {t('errors.accountNotFoundCta')}
               </Link>

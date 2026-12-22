@@ -15,7 +15,7 @@ const buttonVariants = cva(
         primary: 'bg-emerald-500 text-emerald-950 hover:bg-emerald-400 shadow-soft hover:shadow-card',
         secondary: 'border-2 border-foreground/20 text-foreground hover:border-brand hover:text-brand',
         ghost: 'text-foreground hover:bg-surface',
-        danger: 'bg-danger text-white hover:opacity-90',
+        danger: 'bg-danger text-white dark:text-red-950 hover:opacity-90',
       },
       size: {
         // Senior-friendly minimum: 48px (h-12). 'sm' bumps text size up too

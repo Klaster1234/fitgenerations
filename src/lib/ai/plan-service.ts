@@ -35,6 +35,7 @@ const profileRowSchema = z.object({
   // Free-text user notes (capped at 500 chars by the DB constraint; we trim
   // defensively here too so an over-long legacy row can't bloat the prompt).
   training_preferences: z.string().max(500).nullable().optional().catch(null),
+  ai_consent: z.boolean().nullable().optional(),
 });
 
 const exerciseRowSchema = z.object({
@@ -86,7 +87,8 @@ export type EnsurePlanResult =
  * we don't have to forward auth cookies through a same-origin fetch.
  *
  * Falls back to a deterministic templated plan when ANTHROPIC_API_KEY is
- * missing or the AI call throws. The user always lands on a plan.
+ * missing, the user has not agreed to the AI service (`ai_consent`) or the AI
+ * call throws. The user always lands on a plan.
  */
 export async function ensureTodayPlan(
   supabase: SupabaseClient,
@@ -102,7 +104,7 @@ export async function ensureTodayPlan(
   // anonymous user landing on /uk doesn't get an English plan.
   const { data: rawProfileRow } = await supabase
     .from('profiles')
-    .select('locale, age, fitness_level, equipment, goals, city, trains_with_partner, role, interests, is_goalkeeper, training_preferences')
+    .select('locale, age, fitness_level, equipment, goals, city, trains_with_partner, role, interests, is_goalkeeper, training_preferences, ai_consent')
     .eq('id', userId)
     .single();
 
@@ -127,6 +129,9 @@ export async function ensureTodayPlan(
     is_goalkeeper: profileRow?.is_goalkeeper ?? false,
     training_preferences: profileRow?.training_preferences ?? null,
   };
+
+  // No consent, no transfer: gates every call that sends the profile out.
+  const useAi = isAiConfigured() && profileRow?.ai_consent === true;
 
   // 2. Reuse today's plan unless we're forced to regenerate OR the cached
   // plan is in a different language than what the user is now viewing.
@@ -231,7 +236,7 @@ export async function ensureTodayPlan(
     // injured knee, lean into a focus area). The structure and time budget are
     // guaranteed by a deterministic fallback to the baseline. No preferences ->
     // baseline is used as-is (no extra model call).
-    prePickedItems = profile.training_preferences?.trim()
+    prePickedItems = useAi && profile.training_preferences?.trim()
       ? await refinePlanWithPreferences({ baseline, catalogue, profile, budgetMinutes: 60 })
       : baseline;
   }
@@ -239,7 +244,7 @@ export async function ensureTodayPlan(
   // 5b. Try AI; fall back to deterministic baseline on any failure (or no key)
   let aiPlan;
   let source: 'ai' | 'baseline' = 'baseline';
-  if (isAiConfigured()) {
+  if (useAi) {
     try {
       aiPlan = await generatePlan({
         profile,

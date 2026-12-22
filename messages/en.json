@@ -30,7 +30,7 @@
     "manifestAttribution": "Smart TrAIner · Erasmus+ Sport 2026",
     "value1Kicker": "Language",
     "value1Title": "Everyone, in their own words.",
-    "value1Body": "English, Polish, Italian and Ukrainian - built with refugees from Ukraine in mind from day one. WCAG 2.1 AA accessibility: large type, generous touch targets, full screen-reader support.",
+    "value1Body": "English, Polish, Italian and Ukrainian - built with refugees from Ukraine in mind from day one. Designed with WCAG 2.1 AA in mind: large type, generous touch targets, screen-reader support.",
     "value1Caption": "Languages, from launch",
     "value2Kicker": "Personalized",
     "value2Title": "A new plan every day. Made for you.",
@@ -67,7 +67,7 @@
     "diff3Title": "Green sports",
     "diff3Body": "Tai-chi, Nordic walking, plogging, ultimate frisbee - sport for the planet, not against it.",
     "diff4Title": "Built for everyone",
-    "diff4Body": "WCAG 2.1 AA accessible. Senior-friendly fonts and touch targets. No paywall, ever.",
+    "diff4Body": "Designed with WCAG 2.1 AA in mind. Senior-friendly fonts and touch targets. No paywall, ever.",
     "howItWorksKicker": "How it works",
     "howItWorksTitle": "Three steps to your first plan",
     "step1Title": "Sign up - 30 seconds",
@@ -90,7 +90,7 @@
     "faq4Question": "How does the AI work?",
     "faq4Answer": "We use an AI language model to generate a fresh plan every day based on your profile, the local weather, your equipment and your goals. Plans never repeat exactly the same.",
     "faq5Question": "Is my data safe?",
-    "faq5Answer": "Yes. Your data stays inside the European Union - full stop. The app runs on EU servers (Vercel + Supabase, hosted in Frankfurt and Dublin); nothing is replicated to the United States, Russia, or anywhere outside the EU. We follow GDPR, so you can export everything or delete your account at any time, and no third party receives your profile or workout history.",
+    "faq5Answer": "Your account and training history are kept in the European Union (Frankfurt, Germany). If you agree to AI plans, your answers and notes, without your e-mail address, are also sent to Groq, an AI service in the USA. You can say no and still get a daily plan. You can delete your data at any time, and we do not sell it.",
     "faq6Question": "Can I use it during the Move & Improve Days events?",
     "faq6Answer": "Absolutely - that's a core part of the project. Sign up, do the onboarding, and bring the app to the events. Trainers will use it to lead group sessions and track progress.",
     "loginShort": "Log in"
@@ -132,7 +132,7 @@
     "trainerHint": "Trainers can create group codes for Move & Improve Days and see a live dashboard for each group.",
     "errors": {
       "invalidCredentials": "Email or password is incorrect.",
-      "wrongPassword": "That password doesn't match. Try again or reset your password.",
+      "wrongPassword": "That password doesn't match. Try again or write to kontakt@zieloneslaskie.pl.",
       "accountNotFound": "There's no account with this email yet.",
       "accountNotFoundCta": "Create a new account",
       "userAlreadyExists": "An account with this email already exists.",
@@ -268,7 +268,8 @@
     "groupView": "View group dashboard",
     "preferencesTitle": "Your notes and preferences",
     "preferencesHint": "Tell us what matters to you - an injury to go easy on, exercises you love or dislike, what you want to focus on, how much time you have. The AI takes this into account when building your plan.",
-    "preferencesPlaceholder": "e.g. Go easy on my left knee, I like ball drills, I prefer shorter morning sessions."
+    "preferencesPlaceholder": "e.g. Go easy on my left knee, I like ball drills, I prefer shorter morning sessions.",
+    "preferencesConsent": "You do not have to write about your health. If you do, by saving you agree that we store this note to prepare your plan. You can delete it here at any time."
   },
   "Tutorial": {
     "slide1Title": "Personalized fitness, every day",
@@ -314,13 +315,15 @@
     "urlLabel": "Video link",
     "urlHint": "YouTube, TikTok, Instagram or Vimeo",
     "captionLabel": "Caption (optional)",
-    "publicLabel": "Show in public feed",
+    "publicLabel": "Show in the public feed after our team has checked it",
     "submitCta": "Share",
-    "submitted": "Thanks for sharing! Your video will inspire others.",
+    "submitted": "Thank you! If you chose the public feed, your video will appear there after our team has checked it.",
     "feedTitle": "Recent videos",
     "feedEmpty": "Be the first to share. Make it count.",
     "watchCta": "Watch",
-    "publicMinorNote": "You are under 16, so your video will not appear in the public feed."
+    "publicMinorNote": "You are under 16, so your video will not appear in the public feed.",
+    "report": "Report",
+    "termsNote": "By sending a link you accept the <terms>terms of service</terms>."
   },
   "History": {
     "title": "Your activity",
@@ -369,30 +372,31 @@
   },
   "Privacy": {
     "title": "Privacy policy",
-    "templateNotice": "[TEMPLATE - replace with lawyer-reviewed text before production]",
     "intro": "This page explains what personal data Smart TrAIner collects, why we collect it, and how you can control it. The app is co-funded by the European Union under Erasmus+ Sport and follows the General Data Protection Regulation (GDPR).",
-    "controller": "Data controller. The controller of your personal data is the Smart TrAIner project consortium. For data-protection questions, contact the project team at the address listed in the Contact section below.",
-    "dataCollected": "Data we collect. Account email and password hash (handled by Supabase Auth). Onboarding answers: age, fitness level, equipment, goals, city. Activity logs: which exercises you complete and when. Optional: a video link you submit to the public #SmartMoveChallenge feed.",
-    "purpose": "Why we use your data. To generate a personalised daily plan, to keep track of your streak and badges, to show group-level statistics to the trainer running your Move & Improve Day, and to evaluate the project's reach as required by our Erasmus+ funder.",
-    "legalBasis": "Legal basis. We rely on your consent (Article 6(1)(a) GDPR) to process onboarding data and your performance of the user agreement (Article 6(1)(b) GDPR) to provide the account itself. Aggregate, anonymised statistics for the funder rely on legitimate interest (Article 6(1)(f) GDPR).",
-    "retention": "How long we keep it. Account data is kept while your account is active. If you delete your account, the data is removed within 30 days. Anonymous, aggregate usage statistics may be retained for the duration of the Erasmus+ project reporting period.",
-    "rights": "Your rights. You can access, correct, export or delete your data at any time from the Settings page. You also have the right to lodge a complaint with your national data-protection authority.",
-    "thirdParties": "Third parties. The app runs on EU-based infrastructure: Vercel (Frankfurt) for hosting and Supabase (Dublin) for the database. AI plans are generated by Anthropic's Claude API, which processes your prompt under a data-processing agreement and does not train on your data. No marketing or analytics third parties receive your data.",
-    "contact": "Contact. For any privacy question or to exercise your rights, write to the project coordinator at the address shown in the project's public Erasmus+ record (project 101245857).",
-    "lastUpdated": "Last updated: 2026-05-21"
+    "controller": "Data controller. The controller of your personal data is Spółdzielnia Socjalna Zielone Śląskie (Green Silesia Social Cooperative), ul. o. Jana Siemińskiego 22, 44-100 Gliwice, Poland, KRS 0000502400, NIP 6312652827. Write to us about your data at kontakt@zieloneslaskie.pl.",
+    "dataCollected": "Data we collect. You can use the app without an account: on your first visit it creates a random user number to remember your plan. With an account we also store your e-mail address and a protected form of your password. We store your answers (age, fitness level, interests, equipment, goals, city, role, whether you train with a partner, group code), your training notes if you write them, your daily plans, completed exercises, streak and badges, and a video link with a caption if you add one to #SmartMoveChallenge. Test surveys are not connected to your account: they contain an age band, your role, your answers and, if you enter it, a tester number. We do not ask for your phone number, exact location, contacts or photos. There are no advertisements and no analytics or advertising trackers.",
+    "purpose": "Why we use your data. To prepare your daily plan, to keep your streak and badges, to show a trainer the totals of a group, and to report the results of the Erasmus+ project as totals.",
+    "legalBasis": "Legal basis. Providing the app and your account: performance of a contract (Article 6(1)(b) GDPR). Sending your answers to the AI service: your consent (Article 6(1)(a) GDPR). Training notes about your health: your explicit consent (Article 9(2)(a) GDPR). Group totals and project reporting: our legitimate interest (Article 6(1)(f) GDPR). You can withdraw consent at any time in Settings; this does not affect what was done before.",
+    "retention": "How long we keep it. We keep your data until you delete it. Copies in backups disappear within 30 days. Totals that do not identify anyone may be kept for project reporting.",
+    "rights": "Your rights. In Settings you can change your answers, withdraw consent, download your data if you have an account, and delete everything. You can also ask us for access, correction, deletion or restriction, and object to processing. You may complain to your data-protection authority, in Poland the President of the Personal Data Protection Office (UODO).",
+    "thirdParties": "Who helps us run the app. Supabase: database and sign-in, servers in Frankfurt, Germany. Vercel: hosting, servers in Frankfurt, Germany. OpenWeather: receives only the name of your city. YouTube (Google): when you open an exercise video or the football library, your device connects to YouTube and Google's privacy policy applies. We do not sell your data.",
+    "contact": "Contact. Questions about privacy: kontakt@zieloneslaskie.pl.",
+    "lastUpdated": "Last updated: 2026-12-22",
+    "ai": "AI service. Only if you agree, we send your age, fitness level, interests, equipment, goals, city, role, partner setting and training notes to Groq, which processes them in the USA under a data-processing agreement with standard contractual clauses. Groq does not use them to train AI models and may keep them for up to 30 days to fix faults or investigate abuse. Your e-mail address and user number are not sent. The plan is a suggestion, not medical advice, and has no legal effect on you.",
+    "onPhone": "On your phone. In the iPhone app, today's plan and the time of your reminder are saved on the phone. We do not receive the reminder time. Logging out or deleting your account removes both.",
+    "children": "Children. People under 16 may use the app only with the agreement of a parent or guardian. Their videos never appear in the public feed."
   },
   "Terms": {
     "title": "Terms of service",
-    "templateNotice": "[TEMPLATE - lawyer review needed before production]",
-    "intro": "These terms govern your use of Smart TrAIner. The app is provided free of charge as part of the Erasmus+ Sport project 101245857. By creating an account you agree to these terms.",
+    "intro": "These terms govern your use of Smart TrAIner. The app is provided free of charge by Spółdzielnia Socjalna Zielone Śląskie (Green Silesia Social Cooperative), Gliwice, Poland, as part of the Erasmus+ Sport project 101245857. By using the app you agree to these terms.",
     "eligibility": "Eligibility. Smart TrAIner is open to anyone aged 6 to 120. Users under 16 must have a parent or guardian who agrees to these terms and the privacy policy on their behalf.",
     "accountResponsibility": "Your account. You are responsible for keeping your password safe and for activity that happens under your account. Please tell us immediately if you suspect unauthorised access.",
-    "acceptableUse": "Acceptable use. Do not upload illegal, harmful or offensive content. Do not attempt to disrupt the service, scrape data, or circumvent authentication. Trainer accounts must only be used to manage genuine Move & Improve Day groups.",
-    "disclaimer": "Health disclaimer. The exercise plans are AI-generated suggestions, not medical advice. Talk to a doctor before starting a new training programme, especially if you have a health condition. Stop if anything hurts.",
-    "liability": "Limitation of liability. The app is provided as-is. To the maximum extent permitted by law, the project consortium is not liable for damages arising from use of the app, except in cases of intent or gross negligence.",
+    "acceptableUse": "Acceptable use. Illegal, harmful, offensive or sexual content, hate and harassment are not allowed. Videos appear in the public feed only after our team has checked them. You can report a video with the link next to it; we remove content that breaks these rules and may block the person who added it. Do not disrupt the service, scrape data or bypass sign-in. Trainer accounts are only for real Move & Improve Day groups.",
+    "disclaimer": "Health disclaimer. The plans are suggestions prepared by software, with AI if you agree to it. They are not medical advice. Talk to a doctor before starting a new training programme, especially if you have a health condition. Stop if anything hurts.",
+    "liability": "Limitation of liability. The app is provided as it is. To the extent permitted by law, the provider is not liable for damage arising from use of the app, except in cases of intent or gross negligence.",
     "changes": "Changes. We may update these terms to reflect new features or legal requirements. We will notify you in the app before any material change takes effect.",
-    "contact": "Contact. Questions about these terms go to the project coordinator listed in the Erasmus+ public record (project 101245857).",
-    "lastUpdated": "Last updated: 2026-05-21"
+    "contact": "Contact. Questions about these terms: kontakt@zieloneslaskie.pl.",
+    "lastUpdated": "Last updated: 2026-12-22"
   },
   "Account": {
     "deleteTitle": "Delete your account",
@@ -502,5 +506,29 @@
     "heroExercises": "{count, plural, one {exercise} other {exercises}}",
     "heroTricks": "{count, plural, one {trick} other {tricks}}",
     "heroKeeper": "for keepers"
+  },
+  "Native": {
+    "reminderTitle": "Daily reminder",
+    "reminderHint": "Pick a time and your phone will remind you to train.",
+    "reminderActive": "Your phone reminds you every day at {time}.",
+    "reminderTime": "Reminder time",
+    "reminderSave": "Remind me daily",
+    "reminderOff": "Turn off",
+    "reminderDenied": "Notifications are blocked. Allow them in Settings > Notifications > Smart TrAIner.",
+    "notificationTitle": "Time to move",
+    "notificationBody": "Today's training plan is waiting for you.",
+    "offlineHeading": "Your plan for {date}",
+    "offlineNotice": "No internet connection. This is the last plan saved on your phone."
+  },
+  "AiConsent": {
+    "title": "Let AI tailor your plan?",
+    "body": "To tailor your plan, the app sends your answers (age, fitness level, interests, equipment, goals, city, role, whether you train with a partner) and your training notes to Groq, an AI service in the USA. Your e-mail address is not sent. If you say no, you still get a daily plan, but without AI and without using your notes. You can change this at any time in Settings.",
+    "minor": "If you are under 16, ask a parent or guardian to decide with you.",
+    "privacyLink": "Privacy policy",
+    "allow": "Yes, use AI",
+    "decline": "No, thank you",
+    "turnOff": "Turn AI off",
+    "statusOn": "AI is on.",
+    "statusOff": "AI is off."
   }
 }

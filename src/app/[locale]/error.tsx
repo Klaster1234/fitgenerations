@@ -37,7 +37,7 @@ export default function LocaleError({
       aria-live="assertive"
     >
       <div className="text-center max-w-md">
-        <p className="text-7xl font-bold text-brand" aria-hidden>
+        <p className="text-7xl font-bold text-brand-dark dark:text-brand" aria-hidden>
           !
         </p>
         <h1 className="mt-4 text-2xl font-semibold">{t('default')}</h1>
@@ -48,7 +48,7 @@ export default function LocaleError({
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center justify-center min-h-12 px-5 py-3 rounded-full bg-brand text-white font-semibold hover:bg-brand-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            className="inline-flex items-center justify-center min-h-12 px-5 py-3 rounded-full bg-emerald-500 text-emerald-950 font-semibold hover:bg-brand-dark transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             {tc('retry')}
           </button>

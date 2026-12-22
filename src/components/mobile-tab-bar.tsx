@@ -1,6 +1,6 @@
 'use client';
 
-import { Activity, History, Trophy, Sparkles, type LucideIcon } from 'lucide-react';
+import { Activity, History, Trophy, Sparkles, Users, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 
@@ -9,15 +9,15 @@ import { Link, usePathname } from '@/i18n/navigation';
  * Thumb-reach targets at the bottom of the viewport. Hidden on tablet+ where
  * the inline top nav has the same items.
  *
- * Football users get a 5th tab for the Skills Library, because on mobile the
- * top-nav football link is hidden and this is their only way to reach it.
+ * Football users also get the Skills Library and trainers their groups, because
+ * on mobile the top nav is hidden and this is their only way to reach them.
  *
  * `pb-[env(safe-area-inset-bottom)]` adds room for the iOS home indicator so
  * the labels don't get clipped on iPhones.
  */
 type Tab = {
-  href: '/plan' | '/history' | '/badges' | '/challenge' | '/football';
-  key: 'plan' | 'history' | 'badges' | 'challenge' | 'football';
+  href: '/plan' | '/history' | '/badges' | '/challenge' | '/football' | '/trainer';
+  key: 'plan' | 'history' | 'badges' | 'challenge' | 'football' | 'groups';
   icon?: LucideIcon;
   emoji?: string;
 };
@@ -30,19 +30,30 @@ const BASE_TABS: Tab[] = [
 ];
 
 const FOOTBALL_TAB: Tab = { href: '/football', emoji: '⚽', key: 'football' };
+const TRAINER_TAB: Tab = { href: '/trainer', icon: Users, key: 'groups' };
 
-export function MobileTabBar({ showFootball = false }: { showFootball?: boolean }) {
+export function MobileTabBar({
+  showFootball = false,
+  showGroups = false,
+}: {
+  showFootball?: boolean;
+  showGroups?: boolean;
+}) {
   const t = useTranslations('Nav');
   const pathname = usePathname();
 
-  const tabs = showFootball ? [...BASE_TABS, FOOTBALL_TAB] : BASE_TABS;
+  const tabs = [
+    ...BASE_TABS,
+    ...(showFootball ? [FOOTBALL_TAB] : []),
+    ...(showGroups ? [TRAINER_TAB] : []),
+  ];
 
   return (
     <nav
       aria-label={t('mainNav')}
       className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className={`grid w-full ${showFootball ? 'grid-cols-5' : 'grid-cols-4'}`}>
+      <ul className="grid w-full grid-flow-col auto-cols-fr">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = pathname === tab.href;

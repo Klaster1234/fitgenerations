@@ -31,6 +31,8 @@ export default async function ChallengePage({
     .from('challenge_videos')
     .select('id, url, caption, created_at, user_id, country')
     .eq('is_public', true)
+    // RLS also shows people their own unapproved rows; keep those out.
+    .not('approved_at', 'is', null)
     .order('created_at', { ascending: false })
     .limit(30);
 
@@ -60,7 +62,7 @@ export default async function ChallengePage({
       <AppHeader />
       <main className="flex-1 px-4 sm:px-6 py-10 max-w-3xl mx-auto w-full">
         <header>
-          <h1 className="text-3xl font-bold tracking-tight">#SmartMoveChallenge</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">#SmartMoveChallenge</h1>
           <p className="mt-2 text-muted text-base leading-relaxed">{t('intro')}</p>
         </header>
 
@@ -115,9 +117,15 @@ export default async function ChallengePage({
                           href={v.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block text-sm font-semibold text-brand hover:text-brand-dark underline break-all"
+                          className="inline-block text-sm font-semibold text-brand-darker dark:text-brand underline break-all"
                         >
                           ▸ {t('watchCta')}
+                        </a>
+                        <a
+                          href={`mailto:kontakt@zieloneslaskie.pl?subject=${encodeURIComponent(`Smart TrAIner: report video ${v.id}`)}`}
+                          className="ml-4 inline-flex min-h-12 items-center text-sm text-muted underline"
+                        >
+                          {t('report')}
                         </a>
                       </CardContent>
                     </Card>

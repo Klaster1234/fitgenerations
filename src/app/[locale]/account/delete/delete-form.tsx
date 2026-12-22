@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { clearNativeData } from '@/lib/native';
 import { deleteAccountAction, type DeleteAccountState } from './actions';
 
 const initialState: DeleteAccountState = { ok: false };
@@ -16,7 +17,14 @@ export function DeleteAccountForm() {
   const [state, formAction, pending] = useActionState(deleteAccountAction, initialState);
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form
+      action={formAction}
+      onSubmit={(e) => {
+        // Same word the server checks; a typo must not wipe the phone's copy.
+        if (new FormData(e.currentTarget).get('confirm') === 'DELETE') void clearNativeData();
+      }}
+      className="space-y-5"
+    >
       <input type="hidden" name="locale" value={locale} />
 
       <div>

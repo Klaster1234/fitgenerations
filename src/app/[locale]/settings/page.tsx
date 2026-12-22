@@ -1,6 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Card, CardContent } from '@/components/ui/card';
+import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
+import { Button } from '@/components/ui/button';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -29,7 +31,7 @@ export default async function SettingsPage({
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('age, fitness_level, interests, equipment, goals, city, trains_with_partner, group_code, is_goalkeeper, training_preferences')
+    .select('age, fitness_level, interests, equipment, goals, city, trains_with_partner, group_code, is_goalkeeper, training_preferences, ai_consent')
     .eq('id', userData.user!.id)
     .maybeSingle();
 
@@ -49,6 +51,8 @@ export default async function SettingsPage({
   const ti = await getTranslations('Interests');
   const tc = await getTranslations('Common');
   const to = await getTranslations('Onboarding');
+  const ta = await getTranslations('Account');
+  const tai = await getTranslations('AiConsent');
 
   const savedInterests = (profile?.interests as string[] | null) ?? [];
   const savedGoalkeeper = profile?.is_goalkeeper === true;
@@ -98,12 +102,9 @@ export default async function SettingsPage({
                   />
                   <span className="text-base">{ti('goalkeeper')}</span>
                 </label>
-                <button
-                  type="submit"
-                  className="mt-4 px-6 py-3 bg-brand text-white rounded-md min-h-12 text-base font-medium"
-                >
+                <Button type="submit" className="mt-4">
                   {tc('save')}
-                </button>
+                </Button>
               </form>
             </section>
           </CardContent>
@@ -135,18 +136,15 @@ export default async function SettingsPage({
                     {t('groupCurrent', { code: savedGroupCode })}{' '}
                     <Link
                       href={`/group/${savedGroupCode}`}
-                      className="text-brand underline underline-offset-4"
+                      className="text-brand-darker dark:text-brand underline underline-offset-4"
                     >
                       {t('groupView')}
                     </Link>
                   </p>
                 )}
-                <button
-                  type="submit"
-                  className="px-6 py-3 bg-brand text-white rounded-md min-h-12 text-base font-medium"
-                >
+                <Button type="submit">
                   {tc('save')}
-                </button>
+                </Button>
               </form>
             </section>
           </CardContent>
@@ -172,13 +170,22 @@ export default async function SettingsPage({
                   rows={4}
                   className="flex w-full rounded-xl border-2 border-foreground/20 dark:border-foreground/35 bg-surface-2 px-4 py-3 text-base text-foreground shadow-sm placeholder:text-muted hover:border-foreground/40 dark:hover:border-foreground/50 transition-colors outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:bg-background resize-y"
                 />
-                <button
-                  type="submit"
-                  className="px-6 py-3 bg-brand text-white rounded-md min-h-12 text-base font-medium"
-                >
+                <p className="text-base text-muted">{t('preferencesConsent')}</p>
+                <Button type="submit">
                   {tc('save')}
-                </button>
+                </Button>
               </form>
+            </section>
+          </CardContent>
+        </Card>
+
+        <Card className="shadow-card border-border/60 mb-6">
+          <CardContent className="p-7 sm:p-8">
+            <section className="space-y-3" aria-labelledby="ai-heading">
+              <h2 id="ai-heading" className="text-xl font-medium">
+                {tai('title')}
+              </h2>
+              <AiConsentForm consent={profile?.ai_consent ?? null} />
             </section>
           </CardContent>
         </Card>
@@ -188,6 +195,17 @@ export default async function SettingsPage({
             <OnboardingWizard defaults={defaults} />
           </CardContent>
         </Card>
+
+        <nav className="mt-6 flex flex-col items-center gap-2">
+          {!userData.user!.is_anonymous && (
+            <Link href="/account/export" className="py-3 text-base underline underline-offset-4">
+              {ta('exportTitle')}
+            </Link>
+          )}
+          <Link href="/account/delete" className="py-3 text-base text-danger underline underline-offset-4">
+            {ta('deleteTitle')}
+          </Link>
+        </nav>
       </main>
     </>
   );

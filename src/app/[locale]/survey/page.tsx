@@ -20,7 +20,7 @@ export default async function SurveyIndexPage({
       <AppHeader />
       <main className="flex-1 px-6 py-10 max-w-3xl mx-auto w-full">
         <header className="mb-10 text-center">
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand mb-3">
+          <p className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-brand-dark dark:text-brand mb-3">
             {t('eyebrow')}
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
@@ -40,7 +40,7 @@ export default async function SurveyIndexPage({
               <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
                 <span
                   aria-hidden
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-base font-bold text-brand"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-base font-bold text-brand-dark dark:text-brand"
                 >
                   {index + 1}
                 </span>
