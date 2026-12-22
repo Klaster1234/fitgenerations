@@ -49,6 +49,7 @@ export default async function SettingsPage({
   const ti = await getTranslations('Interests');
   const tc = await getTranslations('Common');
   const to = await getTranslations('Onboarding');
+  const ta = await getTranslations('Account');
 
   const savedInterests = (profile?.interests as string[] | null) ?? [];
   const savedGoalkeeper = profile?.is_goalkeeper === true;
@@ -188,6 +189,17 @@ export default async function SettingsPage({
             <OnboardingWizard defaults={defaults} />
           </CardContent>
         </Card>
+
+        <nav className="mt-6 flex flex-col items-center gap-2">
+          {!userData.user!.is_anonymous && (
+            <Link href="/account/export" className="py-3 text-base underline underline-offset-4">
+              {ta('exportTitle')}
+            </Link>
+          )}
+          <Link href="/account/delete" className="py-3 text-base text-danger underline underline-offset-4">
+            {ta('deleteTitle')}
+          </Link>
+        </nav>
       </main>
     </>
   );
