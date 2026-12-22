@@ -530,5 +530,18 @@
     "turnOff": "Disattiva l'AI",
     "statusOn": "L'AI è attiva.",
     "statusOff": "L'AI è disattivata."
+  },
+  "VideoReview": {
+    "title": "Video da controllare",
+    "intro": "Apri il link e guarda tutto il video. \"Approva\" lo mostra a tutti. \"Nascondi\" lo toglie da questa pagina e dall'elenco pubblico e qui non si può annullare.",
+    "waiting": "In attesa",
+    "empty": "Nessun video in attesa.",
+    "published": "Pubblicati",
+    "publishedEmpty": "Nessun video pubblicato.",
+    "number": "Numero del video: {id}",
+    "approve": "Approva",
+    "hide": "Nascondi",
+    "noAccess": "Questa pagina è solo per chi controlla i video.",
+    "login": "Accedi"
   }
 }
