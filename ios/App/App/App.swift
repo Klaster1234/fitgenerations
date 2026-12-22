@@ -8,7 +8,8 @@ struct CapacitorApp: App {
     var body: some Scene {
         WindowGroup {
             CapacitorView()
-                .ignoresSafeArea()
+                // Top stays inside the safe area: the website's header would sit under the clock.
+                .ignoresSafeArea(edges: .bottom)
                 .onOpenURL { url in
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
