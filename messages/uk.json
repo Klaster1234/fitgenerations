@@ -194,6 +194,7 @@
     "goalkeeperMode": "Воротар"
   },
   "Coaching": {
+    "fromAge": "від {age} років",
     "expand": "Як виконувати",
     "whyMatters": "Чому варто",
     "keyFocus": "Ключові моменти",

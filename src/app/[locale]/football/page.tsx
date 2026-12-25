@@ -42,6 +42,7 @@ export default async function FootballPage({ params }: PageProps) {
     description: pickLocaleText(row.description, locale) ?? '',
     video_url: (row.video_url as string | null) ?? null,
     duration_minutes: row.duration_minutes as number,
+    min_age: row.min_age as number,
     why_matters: pickLocaleText(row.why_matters, locale),
     key_focus: pickLocaleArr(row.key_focus, locale),
     pro_tip: pickLocaleText(row.pro_tip, locale),

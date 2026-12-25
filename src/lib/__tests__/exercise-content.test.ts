@@ -65,6 +65,17 @@ describe('exercise content (migration 0041)', () => {
     expect(card('three-on-three').video_url).toBeNull();
   });
 
+  it('tells what to do after a blow to the head on cards with that risk', () => {
+    const doctor: Record<string, RegExp> = { pl: /uderzeniu w głowę.*lekarz/, en: /blow to the head.*doctor/, it: /colpo alla testa.*medico/, uk: /удару по голові.*лікар/ };
+    for (const slug of ['headers-pair-exchange', 'gk-1v1-closing-down', 'gk-high-catch', 'gk-cross-claiming']) {
+      const card = cards.find((c) => c.slug === slug)!;
+      for (const l of langs) {
+        expect(card.guide[l].safety, `${slug} ${l}`).toMatch(doctor[l]);
+        expect(card.guide[l].safety, `${slug} ${l}`).toContain('112');
+      }
+    }
+  });
+
   it('uses well-formed YouTube links', () => {
     for (const c of cards) if (c.video_url) expect(c.video_url).toMatch(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
   });

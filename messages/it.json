@@ -194,6 +194,7 @@
     "goalkeeperMode": "Portiere"
   },
   "Coaching": {
+    "fromAge": "età {age}+",
     "expand": "Come si fa",
     "whyMatters": "Perché conta",
     "keyFocus": "Punti chiave",

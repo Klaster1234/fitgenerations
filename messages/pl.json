@@ -194,6 +194,7 @@
     "goalkeeperMode": "Bramkarz"
   },
   "Coaching": {
+    "fromAge": "od {age} lat",
     "expand": "Jak ćwiczyć",
     "whyMatters": "Dlaczego warto",
     "keyFocus": "Co jest kluczowe",

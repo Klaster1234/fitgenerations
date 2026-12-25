@@ -194,6 +194,7 @@
     "goalkeeperMode": "Goalkeeper"
   },
   "Coaching": {
+    "fromAge": "age {age}+",
     "expand": "How to do it",
     "whyMatters": "Why it matters",
     "keyFocus": "Key focus points",

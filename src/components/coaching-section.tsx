@@ -31,9 +31,11 @@ export function CoachingSection({ name, steps, guide, whyMatters, keyFocus, proT
   const lines = steps?.split('\n') ?? [];
   const isStep = (line: string) => /^\d+\. /.test(line);
   const numbered = lines.filter(isStep);
+  // Football cards open with "Set-up: ..."; the label is bold like the others.
+  const intro = lines.filter((l) => !isStep(l)).join('\n');
+  const label = numbered.length > 0 ? (intro.match(/^[^:.]+:/)?.[0] ?? '') : '';
   const notes = [
     { key: 'mistake', text: guide?.mistake, Icon: TriangleAlert },
-    { key: 'safety', text: guide?.safety, Icon: ShieldCheck },
     { key: 'easier', text: guide?.easier, Icon: ArrowDown },
     { key: 'harder', text: guide?.harder, Icon: ArrowUp },
   ] as const;
@@ -50,11 +52,23 @@ export function CoachingSection({ name, steps, guide, whyMatters, keyFocus, proT
         <span className="sr-only">: {name}</span>
       </summary>
       <div className="mt-2 space-y-3 rounded-md bg-surface-2 p-3 text-base leading-relaxed">
+        {guide?.safety && (
+          <div className="flex gap-2.5 rounded-md border-l-4 border-amber-500 bg-amber-500/15 p-3">
+            <ShieldCheck className="w-4 h-4 shrink-0 mt-1 text-amber-800 dark:text-amber-400" aria-hidden="true" />
+            <p>
+              <strong className="text-foreground">{t('safety')}: </strong>
+              {guide.safety}
+            </p>
+          </div>
+        )}
         {steps && (
           <div className="flex gap-2.5">
             <ListOrdered className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
             <div>
-              <p className="whitespace-pre-line">{lines.filter((l) => !isStep(l)).join('\n')}</p>
+              <p className="whitespace-pre-line">
+                {label && <strong className="text-foreground">{label}</strong>}
+                {intro.slice(label.length)}
+              </p>
               {numbered.length > 0 && (
                 <ol className="list-decimal pl-5 space-y-0.5 mt-0.5">
                   {numbered.map((s) => <li key={s}>{s.replace(/^\d+\. /, '')}</li>)}
@@ -77,9 +91,9 @@ export function CoachingSection({ name, steps, guide, whyMatters, keyFocus, proT
             <Target className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
             <div>
               <strong className="text-foreground">{t('keyFocus')}:</strong>
-              <ol className="list-decimal pl-5 space-y-0.5 mt-0.5">
+              <ul className="list-disc pl-5 space-y-0.5 mt-0.5">
                 {keyFocus?.map((f, i) => <li key={i}>{f}</li>)}
-              </ol>
+              </ul>
             </div>
           </div>
         )}
