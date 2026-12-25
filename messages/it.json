@@ -107,11 +107,11 @@
     "progress": "Progresso"
   },
   "Footer": {
-    "cofundedTitle": "Cofinanziato dall'Unione Europea",
+    "cofundedTitle": "Cofinanziato dall'Unione europea",
     "cofundedBody": "FitGenerations Smart TrAIner è cofinanziato dal Programma Erasmus+ dell'Unione Europea, nell'ambito di Sport - Partenariati di Cooperazione su Piccola Scala (progetto 101245857).",
     "disclaimer": "Finanziato dall'Unione Europea. Le opinioni espresse sono tuttavia esclusivamente quelle dell'autore o degli autori e non riflettono necessariamente quelle dell'Unione Europea o dell'Agenzia esecutiva europea per l'istruzione e la cultura (EACEA). Né l'Unione Europea né l'EACEA possono esserne ritenute responsabili.",
     "euEmblemAlt": "Emblema dell'Unione Europea",
-    "cofundedAria": "Cofinanziato dall'Unione Europea",
+    "cofundedAria": "Cofinanziato dall'Unione europea",
     "privacyLink": "Informativa privacy",
     "termsLink": "Termini d'uso"
   },
@@ -196,10 +196,14 @@
     "goalkeeperMode": "Portiere"
   },
   "Coaching": {
-    "expand": "Cosa è importante",
+    "expand": "Come si fa",
     "whyMatters": "Perché conta",
     "keyFocus": "Punti chiave",
-    "proTip": "Trucco da pro"
+    "proTip": "Trucco da pro",
+    "mistake": "Errore comune",
+    "safety": "Sicurezza",
+    "easier": "Più facile",
+    "harder": "Più difficile"
   },
   "Nav": {
     "history": "Cronologia",

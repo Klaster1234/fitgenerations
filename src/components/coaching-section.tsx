@@ -1,8 +1,12 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Lightbulb, Target, Trophy, ChevronRight } from 'lucide-react';
+import { Lightbulb, Target, Trophy, ChevronRight, ListOrdered, TriangleAlert, ShieldCheck, ArrowDown, ArrowUp } from 'lucide-react';
+import type { Guide } from '@/lib/exercise-guide';
 
 type Props = {
+  /** Position and numbered steps, one per line. */
+  steps?: string | null;
+  guide?: Guide | null;
   whyMatters: string | null;
   keyFocus: string[] | null;
   proTip: string | null;
@@ -11,17 +15,23 @@ type Props = {
 };
 
 /**
- * Expandable coaching content for an exercise card. Renders why_matters /
- * key_focus / pro_tip from the exercises table. Returns null when none of
- * the three fields are populated, so non-football exercises stay clean.
+ * Expandable coaching content for an exercise card: steps, why_matters,
+ * key_focus, pro_tip and the guide (mistake, safety, easier, harder) from the
+ * exercises table. Returns null when nothing is populated.
  *
  * Collapsed state is a light "chevron + label" toggle (no heavy bordered box);
  * the content reveals on a subtle surface panel when opened.
  */
-export function CoachingSection({ whyMatters, keyFocus, proTip, defaultOpen = false }: Props) {
+export function CoachingSection({ steps, guide, whyMatters, keyFocus, proTip, defaultOpen = false }: Props) {
   const t = useTranslations('Coaching');
   const hasFocus = Array.isArray(keyFocus) && keyFocus.length > 0;
-  if (!whyMatters && !hasFocus && !proTip) return null;
+  if (!steps && !guide && !whyMatters && !hasFocus && !proTip) return null;
+  const notes = [
+    { key: 'mistake', text: guide?.mistake, Icon: TriangleAlert },
+    { key: 'safety', text: guide?.safety, Icon: ShieldCheck },
+    { key: 'easier', text: guide?.easier, Icon: ArrowDown },
+    { key: 'harder', text: guide?.harder, Icon: ArrowUp },
+  ] as const;
 
   return (
     <details open={defaultOpen} className="group mt-3">
@@ -34,6 +44,12 @@ export function CoachingSection({ whyMatters, keyFocus, proTip, defaultOpen = fa
         {t('expand')}
       </summary>
       <div className="mt-2 space-y-3 rounded-md bg-surface-2 p-3 text-sm leading-relaxed">
+        {steps && (
+          <div className="flex gap-2.5">
+            <ListOrdered className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
+            <p className="whitespace-pre-line">{steps}</p>
+          </div>
+        )}
         {whyMatters && (
           <div className="flex gap-2.5">
             <Lightbulb className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" aria-hidden="true" />
@@ -53,6 +69,18 @@ export function CoachingSection({ whyMatters, keyFocus, proTip, defaultOpen = fa
               </ol>
             </div>
           </div>
+        )}
+        {notes.map(
+          ({ key, text, Icon }) =>
+            text && (
+              <div key={key} className="flex gap-2.5">
+                <Icon className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
+                <p>
+                  <strong className="text-foreground">{t(key)}: </strong>
+                  {text}
+                </p>
+              </div>
+            ),
         )}
         {proTip && (
           <div className="flex gap-2.5">

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
 import { CoachingSection } from '@/components/coaching-section';
+import { pickGuide } from '@/lib/exercise-guide';
 import { DIFF_STYLE, DIFF_LABEL, normDifficulty } from '@/lib/difficulty';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
@@ -153,13 +154,15 @@ export default async function PlanPage({
     why_matters: unknown;
     key_focus: unknown;
     pro_tip: unknown;
+    description: unknown;
+    guide?: unknown;
   };
   const { data: exercises } =
     slugs.length === 0
       ? { data: [] as ExerciseRow[] }
       : await supabase
           .from('exercises')
-          .select('slug, name, category, difficulty, video_url, why_matters, key_focus, pro_tip')
+          .select('*')
           .in('slug', slugs);
 
   const byslug = new Map((exercises ?? []).map((e) => [e.slug, e]));
@@ -378,6 +381,8 @@ export default async function PlanPage({
                         )}
                       </div>
                       <CoachingSection
+                        steps={pickLocaleText(ex?.description, locale)}
+                        guide={pickGuide(ex?.guide, locale)}
                         whyMatters={pickLocaleText(ex?.why_matters, locale)}
                         keyFocus={pickLocaleArr(ex?.key_focus, locale)}
                         proTip={pickLocaleText(ex?.pro_tip, locale)}

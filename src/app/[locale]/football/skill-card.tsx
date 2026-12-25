@@ -3,23 +3,11 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CoachingSection } from '@/components/coaching-section';
-import { DIFF_STYLE, DIFF_LABEL, type Difficulty } from '@/lib/difficulty';
-
-type Exercise = {
-  slug: string;
-  category: string;
-  difficulty: Difficulty;
-  name: string;
-  description: string;
-  video_url: string | null;
-  duration_minutes: number;
-  why_matters: string | null;
-  key_focus: string[] | null;
-  pro_tip: string | null;
-};
+import type { LibExercise } from './football-library-view';
+import { DIFF_STYLE, DIFF_LABEL } from '@/lib/difficulty';
 
 type Props = {
-  exercise: Exercise;
+  exercise: LibExercise;
   categoryLabel: string;
   minutesShort: string;
   featured?: boolean;
@@ -97,10 +85,12 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
             {exercise.duration_minutes} {minutesShort} · {categoryLabel}
           </span>
         </div>
-        <p className="mt-2 text-base line-clamp-4">{exercise.description}</p>
+        <p className="mt-2 text-base">{exercise.why_matters}</p>
         <div className="mt-auto pt-2">
           <CoachingSection
-            whyMatters={exercise.why_matters}
+            steps={exercise.description}
+            guide={exercise.guide}
+            whyMatters={null}
             keyFocus={exercise.key_focus}
             proTip={exercise.pro_tip}
             defaultOpen={false}

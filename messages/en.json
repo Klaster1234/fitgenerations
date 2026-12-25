@@ -196,10 +196,14 @@
     "goalkeeperMode": "Goalkeeper"
   },
   "Coaching": {
-    "expand": "What's important",
+    "expand": "How to do it",
     "whyMatters": "Why it matters",
     "keyFocus": "Key focus points",
-    "proTip": "Pro tip"
+    "proTip": "Pro tip",
+    "mistake": "Common mistake",
+    "safety": "Safety",
+    "easier": "Easier",
+    "harder": "Harder"
   },
   "Nav": {
     "history": "History",

@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
  *
  * The badge here follows the official EU Visibility Manual composition:
  *   • EU emblem (12 yellow stars on blue) on the LEFT
- *   • "Co-funded by the European Union" wordmark on the RIGHT in EU blue
+ *   • the localised "Co-funded by the European Union" wordmark on the RIGHT in EU blue
  *   • Both on a white background with clear-space padding (the manual's
  *     minimum is the height of one star around the emblem).
  * Implemented as inline SVG + HTML so it scales perfectly and stays sharp
@@ -48,25 +48,14 @@ export async function EuFooter() {
                 );
               })}
             </svg>
-            {/* Wordmark on the right - EU blue, sans-serif, two lines, tight
-                line-height to match the manual's reference proportions.
-                Visible wordmark stays in English per the EU Visual Identity
-                Manual (lang="en" tells screen readers in other locales to
-                use the English voice). The aria-label is localised so the
-                announced name matches the user's UI language. */}
-            <div
-              lang="en"
-              className="flex flex-col font-bold text-[#003399] text-base leading-[1.05] tracking-tight"
-              aria-label={t('cofundedAria')}
-            >
-              <span>Co-funded by</span>
-              <span>the European Union</span>
-            </div>
+            {/* Wordmark in the page language, as the EU visibility rules ask. */}
+            <p className="max-w-48 font-bold text-[#003399] text-base leading-[1.1] tracking-tight">
+              {t('cofundedTitle')}
+            </p>
           </div>
 
           <div className="flex-1 text-base leading-relaxed text-muted">
-            <p className="font-bold text-foreground text-lg">{t('cofundedTitle')}</p>
-            <p className="mt-1.5">{t('cofundedBody')}</p>
+            <p>{t('cofundedBody')}</p>
             <p className="mt-3 text-sm leading-relaxed">{t('disclaimer')}</p>
           </div>
         </div>

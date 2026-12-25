@@ -196,10 +196,14 @@
     "goalkeeperMode": "Воротар"
   },
   "Coaching": {
-    "expand": "Що важливе",
+    "expand": "Як виконувати",
     "whyMatters": "Чому варто",
     "keyFocus": "Ключові моменти",
-    "proTip": "Профі-порада"
+    "proTip": "Профі-порада",
+    "mistake": "Часта помилка",
+    "safety": "Безпека",
+    "easier": "Легше",
+    "harder": "Складніше"
   },
   "Nav": {
     "history": "Історія",

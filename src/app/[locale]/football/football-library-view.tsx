@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SkillCard } from './skill-card';
+import type { Guide } from '@/lib/exercise-guide';
 
 export type LibExercise = {
   slug: string;
@@ -15,6 +16,7 @@ export type LibExercise = {
   why_matters: string | null;
   key_focus: string[] | null;
   pro_tip: string | null;
+  guide: Guide | null;
 };
 
 type Filter = 'all' | 'low' | 'mid' | 'high';
