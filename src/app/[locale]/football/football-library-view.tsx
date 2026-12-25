@@ -111,7 +111,7 @@ export function FootballLibraryView({ exercises }: { exercises: LibExercise[] })
               {s.featured && <span aria-hidden="true" className="text-amber-600 dark:text-amber-400">★</span>}
               {t(s.titleKey)}
             </h2>
-            <div className={`grid grid-cols-1 ${s.cols} gap-4`}>
+            <div className={`grid grid-cols-1 ${s.cols} items-start gap-4`}>
               {items.map((ex) => (
                 <SkillCard
                   key={ex.slug}

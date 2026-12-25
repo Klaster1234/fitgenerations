@@ -1,57 +1,32 @@
-import { getTranslations } from 'next-intl/server';
+import Image from 'next/image';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 
 /**
  * Erasmus+ co-funding acknowledgment footer.
  * Required by EU funding rules - must be visible on every public page.
  *
- * The badge here follows the official EU Visibility Manual composition:
- *   • EU emblem (12 yellow stars on blue) on the LEFT
- *   • the localised "Co-funded by the European Union" wordmark on the RIGHT in EU blue
- *   • Both on a white background with clear-space padding (the manual's
- *     minimum is the height of one star around the emblem).
- * Implemented as inline SVG + HTML so it scales perfectly and stays sharp
- * on retina displays without an image asset dependency.
+ * The badge is the official file for the page language (only scaled down), from
+ * https://ec.europa.eu/regional_policy/information-sources/logo-download-center_en
  */
 export async function EuFooter() {
   const t = await getTranslations('Footer');
+  const locale = await getLocale();
 
   return (
     <footer className="relative z-10 mt-auto border-t border-border bg-surface">
       <div className="max-w-5xl mx-auto px-6 py-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          {/* Official "Co-funded by the European Union" badge.
-              Always rendered on a white card - EU Visual Identity Manual
-              requires a light background for the emblem to remain legible. */}
-          <div className="shrink-0 inline-flex items-center gap-3 rounded-md bg-white p-3 shadow-soft">
-            <svg
-              viewBox="0 0 60 40"
-              width="96"
-              height="64"
-              role="img"
-              aria-label={t('euEmblemAlt')}
-              className="rounded-sm shrink-0"
-            >
-              <rect width="60" height="40" fill="#003399" />
-              {/* 12 stars in a circle */}
-              {Array.from({ length: 12 }).map((_, i) => {
-                const angle = (i * 30 - 90) * (Math.PI / 180);
-                const cx = 30 + Math.cos(angle) * 13;
-                const cy = 20 + Math.sin(angle) * 13;
-                return (
-                  <g key={i} transform={`translate(${cx} ${cy})`}>
-                    <polygon
-                      points="0,-2.4 0.7,-0.7 2.4,-0.7 1.0,0.4 1.5,2.0 0,1.1 -1.5,2.0 -1.0,0.4 -2.4,-0.7 -0.7,-0.7"
-                      fill="#FFCC00"
-                    />
-                  </g>
-                );
-              })}
-            </svg>
-            {/* Wordmark in the page language, as the EU visibility rules ask. */}
-            <p className="max-w-48 font-bold text-[#003399] text-base leading-[1.1] tracking-tight">
-              {t('cofundedTitle')}
-            </p>
+          {/* White card: the official emblem file needs a light background. */}
+          <div className="shrink-0 rounded-md bg-white p-3 shadow-soft">
+            <Image
+              src={`/eu/co-funded-${locale}.png`}
+              alt={t('cofundedTitle')}
+              width={280}
+              height={63}
+              unoptimized
+              className="block w-[280px] h-auto"
+            />
           </div>
 
           <div className="flex-1 text-base leading-relaxed text-muted">

@@ -10,10 +10,10 @@ const general = cards.filter((c) => !c.category.startsWith('football'));
 
 const banned: Record<string, RegExp> = {
   stars: /messi|ronaldo|cruyff|cruijff|maradona|neymar|pel[eé]\b|zidane|lewandowski|iniesta|beckham|mbapp|месс|роналд|кройф|марадон|неймар/i,
-  pl: /ten ćwiczenie|jednego stopy|jard|rzut tęczowy|zwód tyłem|kiwn|z obu nóg|u twoich stóp|podwójny(m)? doty|co jest istotne/i,
+  pl: /ten ćwiczenie|jednego stopy|jard|rzut tęczowy|zwód tyłem|kiwn|z obu nóg|u twoich stóp|podwójny(m)? doty|co jest istotne|sznurówk|rozglądnij/i,
   en: /\byards?\b/i,
   it: /\biarde?\b/i,
-  uk: /ярд|дощовий удар|відволікання|Ten /i,
+  uk: /ярд|дощовий удар|відволікання|Ten |вкидання|(?<![а-яіїєґ])лов(ом|у)?(?![а-яіїєґ])/i,
 };
 
 describe('exercise content (migration 0041)', () => {
@@ -50,6 +50,19 @@ describe('exercise content (migration 0041)', () => {
       }
     }
     expect(hits).toEqual([]);
+  });
+
+  it('keeps the safety fixes from the review', () => {
+    const card = (slug: string) => cards.find((c) => c.slug === slug)!;
+    const head = { pl: /głow/i, en: /head/i, it: /testa/i, uk: /голов/i } as Record<string, RegExp>;
+    const bones = /osteopor|остеопор/i;
+    for (const l of langs) {
+      for (const s of ['freestyle-juggling-comp', 'juggling-progression']) expect(card(s).guide[l].harder).not.toMatch(head[l]);
+      for (const s of ['headers-pair-exchange', 'gk-low-dive-save', 'gk-recovery-save', 'pilates-hundred', 'seated-forward-fold']) {
+        expect(card(s).guide[l].safety).toMatch(bones);
+      }
+    }
+    expect(card('three-on-three').video_url).toBeNull();
   });
 
   it('uses well-formed YouTube links', () => {

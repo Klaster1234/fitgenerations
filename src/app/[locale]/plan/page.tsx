@@ -323,7 +323,7 @@ export default async function PlanPage({
           )}
 
           <ol className="space-y-3">
-            {items.map((it) => {
+            {items.map((it, i) => {
               const ex = byslug.get(it.exercise_slug);
               const name =
                 ex && (ex.name as Record<string, string>)[locale]
@@ -381,12 +381,13 @@ export default async function PlanPage({
                         )}
                       </div>
                       <CoachingSection
+                        name={name}
                         steps={pickLocaleText(ex?.description, locale)}
                         guide={pickGuide(ex?.guide, locale)}
                         whyMatters={pickLocaleText(ex?.why_matters, locale)}
                         keyFocus={pickLocaleArr(ex?.key_focus, locale)}
                         proTip={pickLocaleText(ex?.pro_tip, locale)}
-                        defaultOpen={isFootball}
+                        defaultOpen={isFootball && i === 0}
                       />
                     </CardContent>
                   </Card>

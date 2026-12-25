@@ -4,6 +4,8 @@ import { Lightbulb, Target, Trophy, ChevronRight, ListOrdered, TriangleAlert, Sh
 import type { Guide } from '@/lib/exercise-guide';
 
 type Props = {
+  /** Exercise name, read out by screen readers after the toggle label. */
+  name: string;
   /** Position and numbered steps, one per line. */
   steps?: string | null;
   guide?: Guide | null;
@@ -22,10 +24,13 @@ type Props = {
  * Collapsed state is a light "chevron + label" toggle (no heavy bordered box);
  * the content reveals on a subtle surface panel when opened.
  */
-export function CoachingSection({ steps, guide, whyMatters, keyFocus, proTip, defaultOpen = false }: Props) {
+export function CoachingSection({ name, steps, guide, whyMatters, keyFocus, proTip, defaultOpen = false }: Props) {
   const t = useTranslations('Coaching');
   const hasFocus = Array.isArray(keyFocus) && keyFocus.length > 0;
   if (!steps && !guide && !whyMatters && !hasFocus && !proTip) return null;
+  const lines = steps?.split('\n') ?? [];
+  const isStep = (line: string) => /^\d+\. /.test(line);
+  const numbered = lines.filter(isStep);
   const notes = [
     { key: 'mistake', text: guide?.mistake, Icon: TriangleAlert },
     { key: 'safety', text: guide?.safety, Icon: ShieldCheck },
@@ -42,12 +47,20 @@ export function CoachingSection({ steps, guide, whyMatters, keyFocus, proTip, de
           aria-hidden="true"
         />
         {t('expand')}
+        <span className="sr-only">: {name}</span>
       </summary>
-      <div className="mt-2 space-y-3 rounded-md bg-surface-2 p-3 text-sm leading-relaxed">
+      <div className="mt-2 space-y-3 rounded-md bg-surface-2 p-3 text-base leading-relaxed">
         {steps && (
           <div className="flex gap-2.5">
             <ListOrdered className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
-            <p className="whitespace-pre-line">{steps}</p>
+            <div>
+              <p className="whitespace-pre-line">{lines.filter((l) => !isStep(l)).join('\n')}</p>
+              {numbered.length > 0 && (
+                <ol className="list-decimal pl-5 space-y-0.5 mt-0.5">
+                  {numbered.map((s) => <li key={s}>{s.replace(/^\d+\. /, '')}</li>)}
+                </ol>
+              )}
+            </div>
           </div>
         )}
         {whyMatters && (
@@ -64,7 +77,7 @@ export function CoachingSection({ steps, guide, whyMatters, keyFocus, proTip, de
             <Target className="w-4 h-4 shrink-0 mt-0.5 text-brand-dark dark:text-brand" aria-hidden="true" />
             <div>
               <strong className="text-foreground">{t('keyFocus')}:</strong>
-              <ol className="list-decimal list-inside space-y-0.5 mt-0.5 text-muted">
+              <ol className="list-decimal pl-5 space-y-0.5 mt-0.5">
                 {keyFocus?.map((f, i) => <li key={i}>{f}</li>)}
               </ol>
             </div>

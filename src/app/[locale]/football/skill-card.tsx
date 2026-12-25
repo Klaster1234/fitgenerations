@@ -21,7 +21,7 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
 
   return (
     <article
-      className={`flex flex-col h-full rounded-xl border-2 overflow-hidden bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
+      className={`flex flex-col rounded-xl border-2 overflow-hidden bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
         featured ? 'border-amber-500/30 hover:border-amber-400/60' : 'border-border hover:border-brand/40'
       }`}
     >
@@ -74,7 +74,7 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
         </div>
       )}
       <div className="flex flex-1 flex-col p-4">
-        {!youtubeId && <h3 className="text-lg font-medium">{exercise.name}</h3>}
+        {(!youtubeId || playing) && <h3 className="text-lg font-medium">{exercise.name}</h3>}
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-bold ring-1 ${DIFF_STYLE[exercise.difficulty]}`}
@@ -88,6 +88,7 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
         <p className="mt-2 text-base">{exercise.why_matters}</p>
         <div className="mt-auto pt-2">
           <CoachingSection
+            name={exercise.name}
             steps={exercise.description}
             guide={exercise.guide}
             whyMatters={null}
