@@ -18,14 +18,14 @@ export async function EuFooter() {
       <div className="max-w-5xl mx-auto px-6 py-10">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
           {/* White card: the official emblem file needs a light background. */}
-          <div className="shrink-0 rounded-md bg-white p-3 shadow-soft">
+          <div className="shrink-0 max-w-full rounded-md bg-white p-3 shadow-soft">
             <Image
               src={`/eu/co-funded-${locale}.png`}
               alt={t('cofundedTitle')}
               width={280}
               height={63}
               unoptimized
-              className="block w-[280px] h-auto"
+              className="block w-[280px] max-w-full h-auto"
             />
           </div>
 
