@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { AiConsentForm } from '@/components/ai-consent-form';
 import { AppHeader } from '@/components/app-header';
 import { CoachingSection } from '@/components/coaching-section';
+import { DEFAULT_MIN_AGE, pickGuide } from '@/lib/exercise-guide';
 import { DIFF_STYLE, DIFF_LABEL, normDifficulty } from '@/lib/difficulty';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
@@ -126,6 +127,7 @@ export default async function PlanPage({
   const to = await getTranslations('Onboarding');
   const tn = await getTranslations('Native');
   const tai = await getTranslations('AiConsent');
+  const tco = await getTranslations('Coaching');
 
   // Build set of exercise slugs done today.
   type DoneRow = { exercises: { slug: string } | { slug: string }[] | null };
@@ -149,17 +151,20 @@ export default async function PlanPage({
     name: Record<string, string>;
     category: string;
     difficulty: string;
+    min_age: number;
     video_url: string | null;
     why_matters: unknown;
     key_focus: unknown;
     pro_tip: unknown;
+    description: unknown;
+    guide?: unknown;
   };
   const { data: exercises } =
     slugs.length === 0
       ? { data: [] as ExerciseRow[] }
       : await supabase
           .from('exercises')
-          .select('slug, name, category, difficulty, video_url, why_matters, key_focus, pro_tip')
+          .select('*')
           .in('slug', slugs);
 
   const byslug = new Map((exercises ?? []).map((e) => [e.slug, e]));
@@ -320,7 +325,7 @@ export default async function PlanPage({
           )}
 
           <ol className="space-y-3">
-            {items.map((it) => {
+            {items.map((it, i) => {
               const ex = byslug.get(it.exercise_slug);
               const name =
                 ex && (ex.name as Record<string, string>)[locale]
@@ -352,6 +357,9 @@ export default async function PlanPage({
                           )}
                           <span className="text-sm text-muted">
                             {t('minutes', { count: it.duration_minutes })}
+                            {ex && ex.min_age > DEFAULT_MIN_AGE && (
+                              <strong className="block text-foreground">{tco('fromAge', { age: ex.min_age })}</strong>
+                            )}
                           </span>
                         </span>
                       </div>
@@ -378,10 +386,13 @@ export default async function PlanPage({
                         )}
                       </div>
                       <CoachingSection
+                        name={name}
+                        steps={pickLocaleText(ex?.description, locale)}
+                        guide={pickGuide(ex?.guide, locale)}
                         whyMatters={pickLocaleText(ex?.why_matters, locale)}
                         keyFocus={pickLocaleArr(ex?.key_focus, locale)}
                         proTip={pickLocaleText(ex?.pro_tip, locale)}
-                        defaultOpen={isFootball}
+                        defaultOpen={isFootball && i === 0}
                       />
                     </CardContent>
                   </Card>

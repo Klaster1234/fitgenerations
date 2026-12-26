@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { SkillCard } from './skill-card';
+import type { Guide } from '@/lib/exercise-guide';
 
 export type LibExercise = {
   slug: string;
@@ -12,9 +13,11 @@ export type LibExercise = {
   description: string;
   video_url: string | null;
   duration_minutes: number;
+  min_age: number;
   why_matters: string | null;
   key_focus: string[] | null;
   pro_tip: string | null;
+  guide: Guide | null;
 };
 
 type Filter = 'all' | 'low' | 'mid' | 'high';
@@ -109,7 +112,7 @@ export function FootballLibraryView({ exercises }: { exercises: LibExercise[] })
               {s.featured && <span aria-hidden="true" className="text-amber-600 dark:text-amber-400">★</span>}
               {t(s.titleKey)}
             </h2>
-            <div className={`grid grid-cols-1 ${s.cols} gap-4`}>
+            <div className={`grid grid-cols-1 ${s.cols} items-start lg:grid-flow-dense gap-4`}>
               {items.map((ex) => (
                 <SkillCard
                   key={ex.slug}

@@ -11,9 +11,9 @@ test('football library page renders all sections with content (PL)', async ({ pa
   await expect(page.getByRole('heading', { name: 'Rozgrzewki', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Gry małoobszarowe', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Trening bramkarski', level: 2 })).toBeVisible();
-  // At least one trick visible (Cruyff from seed)
+  // At least one trick visible (renamed in migration 0041)
   const tricksSection = page.getByRole('region', { name: /Triki i kiwki/i });
-  await expect(tricksSection.getByText(/Cruyff/i).first()).toBeVisible();
+  await expect(tricksSection.getByText(/Zwrot za nogą podporową/i).first()).toBeVisible();
 });
 
 test('football library accessible without login', async ({ page, context }) => {

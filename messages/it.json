@@ -82,7 +82,7 @@
     "faqTitle": "Domande frequenti",
     "faqLede": "Tutto ciò che vorresti sapere prima di iniziare.",
     "faq1Question": "È davvero gratuito?",
-    "faq1Answer": "Sì. L'app è cofinanziata dall'Unione Europea nel quadro di Erasmus+ Sport. Nessun pagamento, nessun abbonamento, nessun costo nascosto. Ci impegniamo a mantenerla gratuita per almeno 24 mesi dopo la fine del progetto.",
+    "faq1Answer": "Sì. L'app è cofinanziata dall'Unione europea nel quadro di Erasmus+ Sport. Nessun pagamento, nessun abbonamento, nessun costo nascosto. Ci impegniamo a mantenerla gratuita per almeno 24 mesi dopo la fine del progetto.",
     "faq2Question": "A chi è rivolta?",
     "faq2Answer": "A chiunque dai 6 ai 120 anni voglia muoversi di più - bambini, genitori, anziani, rifugiati, persone con disabilità. L'app si adatta alla tua forma e alla tua attrezzatura.",
     "faq3Question": "Mi serve attrezzatura?",
@@ -90,7 +90,7 @@
     "faq4Question": "Come funziona l'AI?",
     "faq4Answer": "Usiamo un modello linguistico di AI per generare ogni giorno un nuovo piano basato sul tuo profilo, meteo locale, attrezzatura e obiettivi. I piani non si ripetono mai uguali.",
     "faq5Question": "I miei dati sono al sicuro?",
-    "faq5Answer": "Il tuo account e lo storico degli allenamenti sono conservati nell'Unione Europea (Francoforte, Germania). Se accetti i piani con AI, le tue risposte e le tue note, senza l'indirizzo email, vengono inviate anche a Groq, un servizio di AI negli Stati Uniti. Puoi rifiutare e ricevere comunque un piano ogni giorno. Puoi cancellare i tuoi dati in qualsiasi momento e noi non li vendiamo.",
+    "faq5Answer": "Il tuo account e lo storico degli allenamenti sono conservati nell'Unione europea (Francoforte, Germania). Se accetti i piani con AI, le tue risposte e le tue note, senza l'indirizzo email, vengono inviate anche a Groq, un servizio di AI negli Stati Uniti. Puoi rifiutare e ricevere comunque un piano ogni giorno. Puoi cancellare i tuoi dati in qualsiasi momento e noi non li vendiamo.",
     "faq6Question": "Posso usarla durante i Move & Improve Days?",
     "faq6Answer": "Assolutamente - è una parte fondamentale del progetto. Registrati, fai l'onboarding e porta l'app all'evento. Gli allenatori la useranno per guidare le sessioni di gruppo.",
     "loginShort": "Accedi"
@@ -107,11 +107,9 @@
     "progress": "Progresso"
   },
   "Footer": {
-    "cofundedTitle": "Cofinanziato dall'Unione Europea",
-    "cofundedBody": "FitGenerations Smart TrAIner è cofinanziato dal Programma Erasmus+ dell'Unione Europea, nell'ambito di Sport - Partenariati di Cooperazione su Piccola Scala (progetto 101245857).",
-    "disclaimer": "Finanziato dall'Unione Europea. Le opinioni espresse sono tuttavia esclusivamente quelle dell'autore o degli autori e non riflettono necessariamente quelle dell'Unione Europea o dell'Agenzia esecutiva europea per l'istruzione e la cultura (EACEA). Né l'Unione Europea né l'EACEA possono esserne ritenute responsabili.",
-    "euEmblemAlt": "Emblema dell'Unione Europea",
-    "cofundedAria": "Cofinanziato dall'Unione Europea",
+    "cofundedTitle": "Cofinanziato dall'Unione europea",
+    "cofundedBody": "FitGenerations Smart TrAIner è cofinanziato dal Programma Erasmus+ dell'Unione europea, nell'ambito di Sport - Partenariati di Cooperazione su Piccola Scala (progetto 101245857).",
+    "disclaimer": "Finanziato dall'Unione europea. Le opinioni espresse sono tuttavia esclusivamente quelle dell'autore o degli autori e non riflettono necessariamente quelle dell'Unione europea o dell'Agenzia esecutiva europea per l'istruzione e la cultura (EACEA). Né l'Unione europea né l'EACEA possono esserne ritenute responsabili.",
     "privacyLink": "Informativa privacy",
     "termsLink": "Termini d'uso"
   },
@@ -196,10 +194,15 @@
     "goalkeeperMode": "Portiere"
   },
   "Coaching": {
-    "expand": "Cosa è importante",
+    "fromAge": "età {age}+",
+    "expand": "Come si fa",
     "whyMatters": "Perché conta",
     "keyFocus": "Punti chiave",
-    "proTip": "Trucco da pro"
+    "proTip": "Trucco da pro",
+    "mistake": "Errore comune",
+    "safety": "Sicurezza",
+    "easier": "Più facile",
+    "harder": "Più difficile"
   },
   "Nav": {
     "history": "Cronologia",
@@ -372,7 +375,7 @@
   },
   "Privacy": {
     "title": "Informativa sulla privacy",
-    "intro": "Questa pagina spiega quali dati personali raccoglie Smart TrAIner, perché li raccoglie e come puoi controllarli. L'app è cofinanziata dall'Unione Europea nell'ambito di Erasmus+ Sport e rispetta il Regolamento Generale sulla Protezione dei Dati (GDPR).",
+    "intro": "Questa pagina spiega quali dati personali raccoglie Smart TrAIner, perché li raccoglie e come puoi controllarli. L'app è cofinanziata dall'Unione europea nell'ambito di Erasmus+ Sport e rispetta il Regolamento Generale sulla Protezione dei Dati (GDPR).",
     "controller": "Titolare del trattamento. Il titolare dei tuoi dati personali è Spółdzielnia Socjalna Zielone Śląskie (Green Silesia Social Cooperative), ul. o. Jana Siemińskiego 22, 44-100 Gliwice, Polonia, KRS 0000502400, NIP 6312652827. Per questioni sui tuoi dati scrivi a kontakt@zieloneslaskie.pl.",
     "dataCollected": "Dati raccolti. Puoi usare l'app senza account: alla prima visita crea un numero utente casuale per ricordare il tuo piano. Con un account conserviamo anche il tuo indirizzo email e una forma protetta della password. Conserviamo le tue risposte (età, livello di forma, interessi, attrezzatura, obiettivi, città, ruolo, allenamento in coppia, codice del gruppo), le note di allenamento se le scrivi, i piani giornalieri, gli esercizi completati, la serie e i distintivi, e il link a un video con didascalia se lo aggiungi a #SmartMoveChallenge. I questionari di prova non sono collegati al tuo account: contengono una fascia d'età, il tuo ruolo, le risposte e, se lo inserisci, un numero di tester. Non chiediamo numero di telefono, posizione esatta, contatti o foto. Non ci sono pubblicità né strumenti di tracciamento.",
     "purpose": "Finalità del trattamento. Preparare il piano giornaliero, tenere la serie e i distintivi, mostrare all'allenatore i totali di un gruppo e rendicontare in forma aggregata i risultati del progetto Erasmus+.",

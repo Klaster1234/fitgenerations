@@ -3,23 +3,12 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CoachingSection } from '@/components/coaching-section';
-import { DIFF_STYLE, DIFF_LABEL, type Difficulty } from '@/lib/difficulty';
-
-type Exercise = {
-  slug: string;
-  category: string;
-  difficulty: Difficulty;
-  name: string;
-  description: string;
-  video_url: string | null;
-  duration_minutes: number;
-  why_matters: string | null;
-  key_focus: string[] | null;
-  pro_tip: string | null;
-};
+import { DEFAULT_MIN_AGE } from '@/lib/exercise-guide';
+import type { LibExercise } from './football-library-view';
+import { DIFF_STYLE, DIFF_LABEL } from '@/lib/difficulty';
 
 type Props = {
-  exercise: Exercise;
+  exercise: LibExercise;
   categoryLabel: string;
   minutesShort: string;
   featured?: boolean;
@@ -27,18 +16,20 @@ type Props = {
 
 export function SkillCard({ exercise, categoryLabel, minutesShort, featured = false }: Props) {
   const t = useTranslations('Football');
+  const tc = useTranslations('Coaching');
   const youtubeId =
     exercise.video_url?.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/)?.[1] ?? null;
   const [playing, setPlaying] = useState(false);
 
   return (
     <article
-      className={`flex flex-col h-full rounded-xl border-2 overflow-hidden bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
+      // An open card takes the whole row on desktop, so no empty columns are left beside it.
+      className={`flex flex-col lg:has-[details[open]]:col-span-full lg:has-[details[open]]:flex-row lg:has-[details[open]]:items-start rounded-xl border-2 overflow-hidden bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
         featured ? 'border-amber-500/30 hover:border-amber-400/60' : 'border-border hover:border-brand/40'
       }`}
     >
       {youtubeId && (
-        <div className="relative aspect-video bg-black">
+        <div className="relative aspect-video bg-black lg:[article:has(details[open])>&]:w-2/5 lg:[article:has(details[open])>&]:shrink-0">
           {playing ? (
             <iframe
               src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1`}
@@ -86,7 +77,7 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
         </div>
       )}
       <div className="flex flex-1 flex-col p-4">
-        {!youtubeId && <h3 className="text-lg font-medium">{exercise.name}</h3>}
+        {(!youtubeId || playing) && <h3 className="text-lg font-medium">{exercise.name}</h3>}
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
           <span
             className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-sm font-bold ring-1 ${DIFF_STYLE[exercise.difficulty]}`}
@@ -96,11 +87,17 @@ export function SkillCard({ exercise, categoryLabel, minutesShort, featured = fa
           <span>
             {exercise.duration_minutes} {minutesShort} · {categoryLabel}
           </span>
+          {exercise.min_age > DEFAULT_MIN_AGE && (
+            <span className="font-bold text-foreground">{tc('fromAge', { age: exercise.min_age })}</span>
+          )}
         </div>
-        <p className="mt-2 text-base line-clamp-4">{exercise.description}</p>
+        <p className="mt-2 text-base">{exercise.why_matters}</p>
         <div className="mt-auto pt-2">
           <CoachingSection
-            whyMatters={exercise.why_matters}
+            name={exercise.name}
+            steps={exercise.description}
+            guide={exercise.guide}
+            whyMatters={null}
             keyFocus={exercise.key_focus}
             proTip={exercise.pro_tip}
             defaultOpen={false}

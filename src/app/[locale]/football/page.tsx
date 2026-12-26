@@ -2,6 +2,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { AppHeader } from '@/components/app-header';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { normDifficulty } from '@/lib/difficulty';
+import { pickGuide } from '@/lib/exercise-guide';
 import { FootballLibraryView, type LibExercise } from './football-library-view';
 
 type PageProps = {
@@ -29,7 +30,8 @@ export default async function FootballPage({ params }: PageProps) {
   const supabase = await createSupabaseServerClient();
   const { data: rows } = await supabase
     .from('exercises')
-    .select('slug, category, difficulty, name, description, video_url, duration_minutes, why_matters, key_focus, pro_tip')
+    // '*' so the page keeps working on a database that has no `guide` column yet
+    .select('*')
     .in('category', ['football_warmup', 'football_drill', 'football_trick', 'football_game', 'football_goalkeeper']);
 
   const exercises: LibExercise[] = (rows ?? []).map((row) => ({
@@ -40,9 +42,11 @@ export default async function FootballPage({ params }: PageProps) {
     description: pickLocaleText(row.description, locale) ?? '',
     video_url: (row.video_url as string | null) ?? null,
     duration_minutes: row.duration_minutes as number,
+    min_age: row.min_age as number,
     why_matters: pickLocaleText(row.why_matters, locale),
     key_focus: pickLocaleArr(row.key_focus, locale),
     pro_tip: pickLocaleText(row.pro_tip, locale),
+    guide: pickGuide(row.guide, locale),
   }));
 
   return (
