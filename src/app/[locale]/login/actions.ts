@@ -45,7 +45,7 @@ function mapAuthError(
   const code = err.code ?? '';
   const msg = (err.message ?? '').toLowerCase();
 
-  if (code === 'user_already_exists' || msg.includes('already registered') || msg.includes('user already')) {
+  if (code === 'user_already_exists' || code === 'email_exists' || msg.includes('already registered') || msg.includes('user already')) {
     return 'userAlreadyExists';
   }
   if (code === 'weak_password' || msg.includes('password should be at least') || msg.includes('weak password')) {
@@ -118,13 +118,16 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
   // a new account. This preserves their plan + history + badges +
   // streak across the conversion to a permanent account.
   if (existing.user && existing.user.is_anonymous) {
-    const { error: updateErr } = await supabase.auth.updateUser({
-      email: parsed.data.email,
-      password: parsed.data.password,
-    });
+    const { email, password } = parsed.data;
+    let { error: updateErr } = await supabase.auth.updateUser({ email, password });
+    // An earlier attempt can save the password but not the email. Supabase then
+    // refuses that same password, so only the email is left to set.
+    if (updateErr?.code === 'same_password') {
+      ({ error: updateErr } = await supabase.auth.updateUser({ email }));
+    }
     if (updateErr) {
       console.error('[signup] anonymous upgrade failed', updateErr);
-      return { ok: false, error: mapAuthError(updateErr, 'userAlreadyExists') };
+      return { ok: false, error: mapAuthError(updateErr, 'serverError') };
     }
     if (isTrainer) {
       // Role elevation goes through the SECURITY DEFINER RPC (added in
@@ -148,7 +151,7 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
     password: parsed.data.password,
   });
   if (error) {
-    return { ok: false, error: mapAuthError(error, 'userAlreadyExists') };
+    return { ok: false, error: mapAuthError(error, 'serverError') };
   }
 
   if (isTrainer && signupData.user) {
