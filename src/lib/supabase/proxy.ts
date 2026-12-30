@@ -1,5 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_OPTIONS } from './config';
 import { NextResponse, type NextRequest } from 'next/server';
 
 /**
@@ -33,6 +33,7 @@ export async function updateSupabaseSession(
     SUPABASE_URL,
     SUPABASE_ANON_KEY,
     {
+      ...SUPABASE_OPTIONS,
       cookies: {
         getAll() {
           return request.cookies.getAll();
@@ -52,9 +53,19 @@ export async function updateSupabaseSession(
   // IMPORTANT: do not run any logic between createServerClient and getUser.
   // A simple mistake (e.g. logging) can cause the user to be unexpectedly
   // logged out due to cookie race conditions.
-  const {
+  let {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
+
+  // An access token issued by the previous database is refused here, but its
+  // refresh token was moved along with the account, so exchange it.
+  if (error?.code === 'bad_jwt') {
+    ({
+      data: { user },
+      error,
+    } = await supabase.auth.refreshSession());
+  }
 
   // No session on a protected path → silently create an anonymous one.
   // The proxy cookies setAll callback above propagates the new tokens

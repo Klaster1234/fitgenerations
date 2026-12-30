@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
@@ -112,49 +113,45 @@ export async function signupAction(_prev: AuthState, formData: FormData): Promis
 
   const supabase = await createSupabaseServerClient();
   const { data: existing } = await supabase.auth.getUser();
+  const { email, password } = parsed.data;
+
+  // Accounts are created here, not from the browser: the shared database only
+  // trusts confirmed emails, and `app` tells the other apps that this one was
+  // never confirmed.
+  const admin = createSupabaseAdminClient();
+  const { data: taken, error: takenErr } = await admin.rpc('email_taken', { p_email: email });
+  if (takenErr) {
+    console.error('[signup] email check failed', takenErr);
+    return { ok: false, error: 'serverError' };
+  }
+  if (taken) {
+    return { ok: false, error: 'userAlreadyExists' };
+  }
 
   // If the visitor already has an anonymous session (proxy.ts created
   // one when they opened /plan etc.), upgrade it instead of creating
   // a new account. This preserves their plan + history + badges +
   // streak across the conversion to a permanent account.
-  if (existing.user && existing.user.is_anonymous) {
-    const { email, password } = parsed.data;
-    let { error: updateErr } = await supabase.auth.updateUser({ email, password });
-    // An earlier attempt can save the password but not the email. Supabase then
-    // refuses that same password, so only the email is left to set.
-    if (updateErr?.code === 'same_password') {
-      ({ error: updateErr } = await supabase.auth.updateUser({ email }));
-    }
-    if (updateErr) {
-      console.error('[signup] anonymous upgrade failed', updateErr);
-      return { ok: false, error: mapAuthError(updateErr, 'serverError') };
-    }
-    if (isTrainer) {
-      // Role elevation goes through the SECURITY DEFINER RPC (added in
-      // migration 0009). Direct UPDATE on profiles.role is blocked by RLS
-      // so an attacker can't self-promote from the browser console.
-      const { error: rpcErr } = await supabase.rpc('request_trainer_role');
-      if (rpcErr) {
-        console.error('[signup] trainer elevation failed', rpcErr);
-      }
-    }
-    revalidatePath('/', 'layout');
-    redirect({ href: isTrainer ? '/trainer' : '/plan', locale });
-    return { ok: true };
-  }
-
-  // No session yet - create a fresh account. Email confirmation is
-  // disabled (mailer_autoconfirm=true) so signUp returns a session
-  // immediately. Redirect to /plan; onboarding is opt-in from there.
-  const { data: signupData, error } = await supabase.auth.signUp({
-    email: parsed.data.email,
-    password: parsed.data.password,
-  });
+  const account = { email, password, email_confirm: true, app_metadata: { app: 'fgst' } };
+  const { error } = existing.user?.is_anonymous
+    ? await admin.auth.admin.updateUserById(existing.user.id, account)
+    : await admin.auth.admin.createUser({ ...account, user_metadata: { app: 'fgst' } });
   if (error) {
+    console.error('[signup] account creation failed', error);
     return { ok: false, error: mapAuthError(error, 'serverError') };
   }
 
-  if (isTrainer && signupData.user) {
+  // Setting a password ends the anonymous session, so sign in with it.
+  const { error: loginErr } = await supabase.auth.signInWithPassword({ email, password });
+  if (loginErr) {
+    console.error('[signup] sign-in after signup failed', loginErr);
+    return { ok: false, error: mapAuthError(loginErr, 'serverError') };
+  }
+
+  if (isTrainer) {
+    // Role elevation goes through the SECURITY DEFINER RPC (added in
+    // migration 0009). Direct UPDATE on profiles.role is blocked by RLS
+    // so an attacker can't self-promote from the browser console.
     const { error: rpcErr } = await supabase.rpc('request_trainer_role');
     if (rpcErr) {
       console.error('[signup] trainer elevation failed', rpcErr);

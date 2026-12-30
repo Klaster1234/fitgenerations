@@ -1,5 +1,5 @@
 import 'server-only';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_OPTIONS } from './config';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 
@@ -17,6 +17,7 @@ export async function createSupabaseServerClient() {
     SUPABASE_URL,
     SUPABASE_ANON_KEY,
     {
+      ...SUPABASE_OPTIONS,
       cookies: {
         getAll() {
           return cookieStore.getAll();

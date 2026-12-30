@@ -1,9 +1,11 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from 'vitest';
 
-const auth = vi.hoisted(() => ({ getUser: vi.fn(), updateUser: vi.fn(), signUp: vi.fn() }));
+const auth = vi.hoisted(() => ({ getUser: vi.fn(), signInWithPassword: vi.fn() }));
+const admin = vi.hoisted(() => ({ rpc: vi.fn(), auth: { admin: { updateUserById: vi.fn(), createUser: vi.fn() } } }));
 const redirect = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: async () => ({ auth }) }));
+vi.mock('@/lib/supabase/admin', () => ({ createSupabaseAdminClient: () => admin }));
 vi.mock('@/i18n/navigation', () => ({ redirect }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 
@@ -11,6 +13,8 @@ import { signupAction } from './actions';
 
 const email = 'tester@example.com';
 const password = 'example-pass-1';
+const account = { email, password, email_confirm: true, app_metadata: { app: 'fgst' } };
+const { updateUserById, createUser } = admin.auth.admin;
 const signup = () => {
   const form = new FormData();
   Object.entries({ email, password, locale: 'pl', is_trainer: '' }).forEach(([k, v]) => form.set(k, v));
@@ -20,30 +24,40 @@ const signup = () => {
 beforeEach(() => {
   vi.resetAllMocks();
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  auth.getUser.mockResolvedValue({ data: { user: { is_anonymous: true } } });
+  auth.getUser.mockResolvedValue({ data: { user: { id: 'u1', is_anonymous: true } } });
+  auth.signInWithPassword.mockResolvedValue({ error: null });
+  admin.rpc.mockResolvedValue({ data: false, error: null });
+  updateUserById.mockResolvedValue({ error: null });
+  createUser.mockResolvedValue({ error: null });
 });
 
-it('finishes a half-done signup when the password was already saved', async () => {
-  auth.updateUser
-    .mockResolvedValueOnce({ error: { code: 'same_password', status: 422 } })
-    .mockResolvedValueOnce({ error: null });
+it('keeps the anonymous account and marks its email as unconfirmed for other apps', async () => {
   expect(await signup()).toEqual({ ok: true });
-  expect(auth.updateUser.mock.calls).toEqual([[{ email, password }], [{ email }]]);
+  expect(updateUserById).toHaveBeenCalledWith('u1', account);
+  expect(createUser).not.toHaveBeenCalled();
+  expect(auth.signInWithPassword).toHaveBeenCalledWith({ email, password });
   expect(redirect).toHaveBeenCalledWith({ href: '/plan', locale: 'pl' });
 });
 
-it('still reports a taken email on the retry', async () => {
-  auth.updateUser
-    .mockResolvedValueOnce({ error: { code: 'same_password', status: 422 } })
-    .mockResolvedValueOnce({ error: { code: 'email_exists', status: 422 } });
+it.each([null, { id: 'u2', is_anonymous: false }])('creates a new account without touching the current one (%s)', async (user) => {
+  auth.getUser.mockResolvedValue({ data: { user } });
+  expect(await signup()).toEqual({ ok: true });
+  expect(createUser).toHaveBeenCalledWith({ ...account, user_metadata: { app: 'fgst' } });
+  expect(updateUserById).not.toHaveBeenCalled();
+});
+
+it('reports a taken email and changes nothing', async () => {
+  admin.rpc.mockResolvedValue({ data: true, error: null });
   expect(await signup()).toEqual({ ok: false, error: 'userAlreadyExists' });
+  expect(updateUserById).not.toHaveBeenCalled();
   expect(redirect).not.toHaveBeenCalled();
 });
 
 it.each([true, false])('does not call an unknown error a taken email (anonymous=%s)', async (is_anonymous) => {
-  auth.getUser.mockResolvedValue({ data: { user: is_anonymous ? { is_anonymous } : null } });
+  auth.getUser.mockResolvedValue({ data: { user: { id: 'u1', is_anonymous } } });
   const error = { code: 'something_new', status: 422 };
-  auth.updateUser.mockResolvedValue({ error });
-  auth.signUp.mockResolvedValue({ data: {}, error });
+  updateUserById.mockResolvedValue({ error });
+  createUser.mockResolvedValue({ error });
   expect(await signup()).toEqual({ ok: false, error: 'serverError' });
+  expect(auth.signInWithPassword).not.toHaveBeenCalled();
 });
