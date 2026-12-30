@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
+import { isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_OPTIONS } from './config';
 import { NextResponse, type NextRequest } from 'next/server';
 
@@ -70,7 +71,9 @@ export async function updateSupabaseSession(
   // No session on a protected path → silently create an anonymous one.
   // The proxy cookies setAll callback above propagates the new tokens
   // to the response so the next request lands authenticated.
-  if (!user && isProtectedPath(request.nextUrl.pathname)) {
+  // Not when auth is only briefly unreachable: a new user would overwrite the
+  // cookie, and for visitors without a password that is the only way back.
+  if (!user && !isAuthRetryableFetchError(error) && isProtectedPath(request.nextUrl.pathname)) {
     await supabase.auth.signInAnonymously();
   }
 
