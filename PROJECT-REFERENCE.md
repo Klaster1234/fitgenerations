@@ -10,7 +10,7 @@
 | **Produkcja (live)** | https://fgst.zieloneslaskie.pl |
 | **Repozytorium GitHub** | https://github.com/Klaster1234/fitgenerations |
 | **Strona piłkarska** | https://fgst.zieloneslaskie.pl/pl/football |
-| **Supabase (baza)** | projekt `fhvfgtekyemsyegsqnnr`, region eu-west-1 (Dublin) — dashboard: https://supabase.com/dashboard/project/fhvfgtekyemsyegsqnnr |
+| **Supabase (baza)** | wspólny projekt PROJEKTY `hbycnavvvecvcvmeomza`, region eu-central-1 (Frankfurt), schemat `fgst` (od 30.12.2026; w `public` jest inna aplikacja) — dashboard: https://supabase.com/dashboard/project/hbycnavvvecvcvmeomza |
 | **Vercel (hosting)** | auto-deploy z gałęzi `main` |
 
 ## Projekt

@@ -108,7 +108,7 @@ if (!userId) throw new Error('USER_ID env required');
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY,
-  { auth: { persistSession: false } },
+  { auth: { persistSession: false }, db: { schema: 'fgst' } },
 );
 const groq = new Groq();
 const MODEL_ID = process.env.GROQ_MODEL ?? 'openai/gpt-oss-120b';
